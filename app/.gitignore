@@ -1,0 +1,10 @@
+node_modules/
+.forge/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+static/relay-ui/node_modules/
+static/relay-ui/dist/

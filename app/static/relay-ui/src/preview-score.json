@@ -1,0 +1,146 @@
+{
+  "score": 90,
+  "label": "Strong",
+  "validated": false,
+  "verdict": null,
+  "statusCopy": "Provisional — awaiting San Francisco",
+  "breakdown": [
+    {
+      "key": "readiness",
+      "name": "Brief readiness",
+      "points": 38,
+      "max": 45,
+      "detail": "Strong"
+    },
+    {
+      "key": "tax",
+      "name": "Tax recovered",
+      "points": 25,
+      "max": 25,
+      "detail": "Overnight answers covered the week’s tax."
+    },
+    {
+      "key": "validation",
+      "name": "Next-shift check",
+      "points": 0,
+      "max": 30,
+      "detail": "Awaiting San Francisco."
+    }
+  ],
+  "readiness": {
+    "score": 84,
+    "label": "Strong",
+    "breakdown": [
+      {
+        "key": "blockersFlagged",
+        "name": "Blockers flagged",
+        "points": 35,
+        "max": 35,
+        "detail": "All 2 blockers flagged on the brief."
+      },
+      {
+        "key": "notesWritten",
+        "name": "Notes written",
+        "points": 40,
+        "max": 40,
+        "detail": "6 of 6 handoff items have a note or locked decision."
+      },
+      {
+        "key": "staleItems",
+        "name": "Stale items",
+        "points": 9,
+        "max": 25,
+        "detail": "2 stale items aged overnight."
+      }
+    ]
+  },
+  "taxScore": 100,
+  "validationScore": null,
+  "trend": {
+    "headline": "Handoffs improving 62 → 90.",
+    "points": [
+      {
+        "date": "2026-11-09",
+        "label": "Mon 9 Nov",
+        "score": 62,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-10",
+        "label": "Tue 10 Nov",
+        "score": 58,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-11",
+        "label": "Wed 11 Nov",
+        "score": 65,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-12",
+        "label": "Thu 12 Nov",
+        "score": 71,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-13",
+        "label": "Fri 13 Nov",
+        "score": 69,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-16",
+        "label": "Mon 16 Nov",
+        "score": 74,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-17",
+        "label": "Tue 17 Nov",
+        "score": 77,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-18",
+        "label": "Wed 18 Nov",
+        "score": 81,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-19",
+        "label": "Thu 19 Nov",
+        "score": 85,
+        "verdict": "confirmed",
+        "validated": true,
+        "seeded": true
+      },
+      {
+        "date": "2026-11-20",
+        "label": "Fri 20 Nov",
+        "score": 90,
+        "verdict": null,
+        "validated": false,
+        "seeded": true
+      }
+    ],
+    "simulated": true,
+    "disclaimer": "Demo handoff scores are reconstructed. The two-week trend is seeded so you can see how next-shift validation will look; live scores start from each accepted baton."
+  }
+}

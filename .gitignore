@@ -1,0 +1,66 @@
+# Dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vite/
+coverage/
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+.secrets/
+**/.secrets/
+**/forge_api_token
+*.pem
+*.key
+credentials.json
+id_rsa*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Logs and caches
+*.log
+*.mbtree
+.cache/
+__pycache__/
+
+# Local / internal paths not for the public repo
+security-audit-artifacts/
+user/
+shots/
+video/work/
+video/qc/
+video/rovo/
+RESEARCH.md
+CONCEPT.md
+WINNERS.md
+
+# Internal video working notes and superseded v1 encodes
+video/VIDEO-V2-PLAN.md
+video/orbit-demo-4k.mp4
+video/orbit-demo-share.mp4
+
+# Logo workshop / unused marks (public tree keeps logo/v2/clasp)
+logo/v2/Inter.ttf
+logo/v2/_preview.html
+logo/v2/_preview.png
+logo/v2/_24zoom.png
+logo/v2/contact-sheet.html
+logo/v2/README.txt
+logo/render_logos.py
+logo/contact-sheet.png
+logo/terminator*
+logo/baton-arc*
+logo/pass-mark*
+logo/v2/clasp/
+logo/v2/forward/
+logo/v2/shift/
+logo/v2/contact-sheet.png
+logo/v2/orbit/_center-check.png

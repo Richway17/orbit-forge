@@ -1,0 +1,865 @@
+{
+  "totalHours": 157.6,
+  "ticketCount": 8,
+  "simulated": true,
+  "disclaimer": "Demo history is reconstructed. Jira cannot backdate changelog entries, so these timelines come from Orbit demo stamps on each ticket.",
+  "headline": "This handoff lost 158 hours to the time-zone gap.",
+  "tickets": [
+    {
+      "key": "SUN-8",
+      "summary": "Staging certificate expired",
+      "hours": 31.3,
+      "waitingOn": "San Francisco",
+      "source": "demo",
+      "days": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17",
+          "tax": [],
+          "events": [],
+          "recency": 0
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18",
+          "tax": [
+            {
+              "startUtc": 15.666666666666666,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-18T08:20:00.000Z",
+              "utcHours": 8.333333333333334,
+              "type": "created",
+              "label": "Tolu Adebayo"
+            },
+            {
+              "at": "2026-11-18T10:15:00.000Z",
+              "utcHours": 10.25,
+              "type": "status",
+              "label": "Tolu Adebayo"
+            },
+            {
+              "at": "2026-11-18T15:40:00.000Z",
+              "utcHours": 15.666666666666666,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.3333333333333333
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19",
+          "tax": [
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 8,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [],
+          "recency": 0.6666666666666666
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20",
+          "tax": [
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 8,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [],
+          "recency": 1
+        }
+      ],
+      "handoffAt": "2026-11-18T15:40:00.000Z",
+      "unblockedBy": {
+        "displayName": "Alex Chen",
+        "city": "San Francisco",
+        "awake": true,
+        "status": "awake now"
+      },
+      "hoursThisWeek": 31.3,
+      "nearMiss": {
+        "key": "SUN-8",
+        "summary": "Staging certificate expired",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "minutes": 80,
+        "kind": "came-online-after",
+        "copy": "Alex was online 80 min after the handoff",
+        "handoffAt": "2026-11-18T15:40:00.000Z",
+        "windowStart": "2026-11-18T17:00:00.000Z",
+        "windowEnd": "2026-11-19T02:00:00.000Z"
+      },
+      "overlap": {
+        "state": "open",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "key": "SUN-8",
+        "windowStart": "2026-11-20T17:00:00.000Z",
+        "windowEnd": "2026-11-21T02:00:00.000Z",
+        "minutesLeft": 240,
+        "copy": "4 h left to move SUN-8 while Alex is still awake"
+      }
+    },
+    {
+      "key": "SUN-7",
+      "summary": "Waiting on copy from the client",
+      "hours": 31.2,
+      "waitingOn": "San Francisco",
+      "source": "demo",
+      "days": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17",
+          "tax": [],
+          "events": [
+            {
+              "at": "2026-11-17T09:00:00.000Z",
+              "utcHours": 9,
+              "type": "created",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18",
+          "tax": [
+            {
+              "startUtc": 15.833333333333334,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-18T15:50:00.000Z",
+              "utcHours": 15.833333333333334,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.3333333333333333
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19",
+          "tax": [
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 8,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [],
+          "recency": 0.6666666666666666
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20",
+          "tax": [
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 8,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [],
+          "recency": 1
+        }
+      ],
+      "handoffAt": "2026-11-18T15:50:00.000Z",
+      "unblockedBy": {
+        "displayName": "Alex Chen",
+        "city": "San Francisco",
+        "awake": true,
+        "status": "awake now"
+      },
+      "hoursThisWeek": 31.2,
+      "nearMiss": {
+        "key": "SUN-7",
+        "summary": "Waiting on copy from the client",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "minutes": 70,
+        "kind": "came-online-after",
+        "copy": "Alex was online 70 min after the handoff",
+        "handoffAt": "2026-11-18T15:50:00.000Z",
+        "windowStart": "2026-11-18T17:00:00.000Z",
+        "windowEnd": "2026-11-19T02:00:00.000Z"
+      },
+      "overlap": {
+        "state": "open",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "key": "SUN-7",
+        "windowStart": "2026-11-20T17:00:00.000Z",
+        "windowEnd": "2026-11-21T02:00:00.000Z",
+        "minutesLeft": 240,
+        "copy": "4 h left to move SUN-7 while Alex is still awake"
+      }
+    },
+    {
+      "key": "SUN-2",
+      "summary": "Typography tokens",
+      "hours": 27.9,
+      "waitingOn": "Lagos",
+      "source": "demo",
+      "days": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17",
+          "tax": [],
+          "events": [],
+          "recency": 0
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18",
+          "tax": [
+            {
+              "startUtc": 16.416666666666668,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-18T08:50:00.000Z",
+              "utcHours": 8.833333333333334,
+              "type": "created",
+              "label": "Tolu Adebayo"
+            },
+            {
+              "at": "2026-11-18T16:25:00.000Z",
+              "utcHours": 16.416666666666668,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.3333333333333333
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19",
+          "tax": [
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 8,
+              "endUtc": 10.083333333333334,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 10.083333333333334,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-19T10:05:00.000Z",
+              "utcHours": 10.083333333333334,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.6666666666666666
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20",
+          "tax": [
+            {
+              "startUtc": 0.6666666666666666,
+              "endUtc": 2,
+              "waitingOn": "Lagos"
+            },
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "Lagos"
+            },
+            {
+              "startUtc": 17,
+              "endUtc": 22,
+              "waitingOn": "Lagos"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-20T00:40:00.000Z",
+              "utcHours": 0.6666666666666666,
+              "type": "comment",
+              "label": "Alex Chen"
+            }
+          ],
+          "recency": 1
+        }
+      ],
+      "handoffAt": "2026-11-20T00:40:00.000Z",
+      "unblockedBy": {
+        "displayName": "Tolu Adebayo",
+        "city": "Lagos",
+        "awake": false,
+        "status": "asleep"
+      },
+      "hoursThisWeek": 27.9,
+      "nearMiss": {
+        "key": "SUN-2",
+        "summary": "Typography tokens",
+        "personName": "Tolu Adebayo",
+        "firstName": "Tolu",
+        "minutes": 440,
+        "kind": "came-online-after",
+        "copy": "Tolu was online 7 h 20 min after the handoff",
+        "handoffAt": "2026-11-20T00:40:00.000Z",
+        "windowStart": "2026-11-20T08:00:00.000Z",
+        "windowEnd": "2026-11-20T17:00:00.000Z"
+      },
+      "overlap": {
+        "state": "missed",
+        "personName": "Tolu Adebayo",
+        "firstName": "Tolu",
+        "key": "SUN-2",
+        "windowStart": "2026-11-20T08:00:00.000Z",
+        "windowEnd": "2026-11-20T17:00:00.000Z",
+        "minutesAgo": 300,
+        "copy": "missed Tolu by 5 h"
+      }
+    },
+    {
+      "key": "SUN-1",
+      "summary": "Caption renderer polish",
+      "hours": 16.1,
+      "waitingOn": "San Francisco",
+      "source": "demo",
+      "days": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17",
+          "tax": [],
+          "events": [],
+          "recency": 0
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18",
+          "tax": [],
+          "events": [
+            {
+              "at": "2026-11-18T08:10:00.000Z",
+              "utcHours": 8.166666666666666,
+              "type": "created",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.3333333333333333
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19",
+          "tax": [
+            {
+              "startUtc": 15.916666666666666,
+              "endUtc": 16.333333333333332,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 16.333333333333332,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-19T15:55:00.000Z",
+              "utcHours": 15.916666666666666,
+              "type": "status",
+              "label": "Tolu Adebayo"
+            },
+            {
+              "at": "2026-11-19T16:20:00.000Z",
+              "utcHours": 16.333333333333332,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.6666666666666666
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20",
+          "tax": [
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 8,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [],
+          "recency": 1
+        }
+      ],
+      "handoffAt": "2026-11-19T16:20:00.000Z",
+      "unblockedBy": {
+        "displayName": "Alex Chen",
+        "city": "San Francisco",
+        "awake": true,
+        "status": "awake now"
+      },
+      "hoursThisWeek": 16.1,
+      "nearMiss": {
+        "key": "SUN-1",
+        "summary": "Caption renderer polish",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "minutes": 40,
+        "kind": "came-online-after",
+        "copy": "Alex was online 40 min after the handoff",
+        "handoffAt": "2026-11-19T16:20:00.000Z",
+        "windowStart": "2026-11-19T17:00:00.000Z",
+        "windowEnd": "2026-11-20T02:00:00.000Z"
+      },
+      "overlap": {
+        "state": "open",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "key": "SUN-1",
+        "windowStart": "2026-11-20T17:00:00.000Z",
+        "windowEnd": "2026-11-21T02:00:00.000Z",
+        "minutesLeft": 240,
+        "copy": "4 h left to move SUN-1 while Alex is still awake"
+      }
+    },
+    {
+      "key": "SUN-3",
+      "summary": "Webhook retry queue",
+      "hours": 15.8,
+      "waitingOn": "San Francisco",
+      "source": "demo",
+      "days": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17",
+          "tax": [],
+          "events": [],
+          "recency": 0
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18",
+          "tax": [],
+          "events": [
+            {
+              "at": "2026-11-18T09:15:00.000Z",
+              "utcHours": 9.25,
+              "type": "created",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.3333333333333333
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19",
+          "tax": [
+            {
+              "startUtc": 16.166666666666668,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-19T16:10:00.000Z",
+              "utcHours": 16.166666666666668,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.6666666666666666
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20",
+          "tax": [
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 8,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [],
+          "recency": 1
+        }
+      ],
+      "handoffAt": "2026-11-19T16:10:00.000Z",
+      "unblockedBy": {
+        "displayName": "Alex Chen",
+        "city": "San Francisco",
+        "awake": true,
+        "status": "awake now"
+      },
+      "hoursThisWeek": 15.8,
+      "nearMiss": {
+        "key": "SUN-3",
+        "summary": "Webhook retry queue",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "minutes": 50,
+        "kind": "came-online-after",
+        "copy": "Alex was online 50 min after the handoff",
+        "handoffAt": "2026-11-19T16:10:00.000Z",
+        "windowStart": "2026-11-19T17:00:00.000Z",
+        "windowEnd": "2026-11-20T02:00:00.000Z"
+      },
+      "overlap": {
+        "state": "open",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "key": "SUN-3",
+        "windowStart": "2026-11-20T17:00:00.000Z",
+        "windowEnd": "2026-11-21T02:00:00.000Z",
+        "minutesLeft": 240,
+        "copy": "4 h left to move SUN-3 while Alex is still awake"
+      }
+    },
+    {
+      "key": "SUN-4",
+      "summary": "Session timeout copy",
+      "hours": 15.3,
+      "waitingOn": "San Francisco",
+      "source": "demo",
+      "days": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17",
+          "tax": [],
+          "events": [],
+          "recency": 0
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18",
+          "tax": [],
+          "events": [],
+          "recency": 0.3333333333333333
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19",
+          "tax": [
+            {
+              "startUtc": 16.666666666666668,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-19T08:30:00.000Z",
+              "utcHours": 8.5,
+              "type": "created",
+              "label": "Tolu Adebayo"
+            },
+            {
+              "at": "2026-11-19T16:40:00.000Z",
+              "utcHours": 16.666666666666668,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.6666666666666666
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20",
+          "tax": [
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "San Francisco"
+            },
+            {
+              "startUtc": 8,
+              "endUtc": 17,
+              "waitingOn": "San Francisco"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-20T17:20:00.000Z",
+              "utcHours": 17.333333333333332,
+              "type": "comment",
+              "label": "Alex Chen"
+            }
+          ],
+          "recency": 1
+        }
+      ],
+      "handoffAt": "2026-11-19T16:40:00.000Z",
+      "unblockedBy": {
+        "displayName": "Alex Chen",
+        "city": "San Francisco",
+        "awake": true,
+        "status": "awake now"
+      },
+      "hoursThisWeek": 15.3,
+      "nearMiss": {
+        "key": "SUN-4",
+        "summary": "Session timeout copy",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "minutes": 20,
+        "kind": "came-online-after",
+        "copy": "Alex was online 20 min after the handoff",
+        "handoffAt": "2026-11-19T16:40:00.000Z",
+        "windowStart": "2026-11-19T17:00:00.000Z",
+        "windowEnd": "2026-11-20T02:00:00.000Z"
+      },
+      "overlap": {
+        "state": "open",
+        "personName": "Alex Chen",
+        "firstName": "Alex",
+        "key": "SUN-4",
+        "windowStart": "2026-11-20T17:00:00.000Z",
+        "windowEnd": "2026-11-21T02:00:00.000Z",
+        "minutesLeft": 240,
+        "copy": "4 h left to move SUN-4 while Alex is still awake"
+      }
+    },
+    {
+      "key": "SUN-5",
+      "summary": "Pick an API version",
+      "hours": 12.7,
+      "waitingOn": "Lagos",
+      "source": "demo",
+      "days": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17",
+          "tax": [
+            {
+              "startUtc": 19.333333333333332,
+              "endUtc": 23,
+              "waitingOn": "Lagos"
+            },
+            {
+              "startUtc": 23,
+              "endUtc": 24,
+              "waitingOn": "Lagos"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-17T08:40:00.000Z",
+              "utcHours": 8.666666666666666,
+              "type": "created",
+              "label": "Tolu Adebayo"
+            },
+            {
+              "at": "2026-11-17T19:20:00.000Z",
+              "utcHours": 19.333333333333332,
+              "type": "comment",
+              "label": "Alex Chen"
+            }
+          ],
+          "recency": 0
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18",
+          "tax": [
+            {
+              "startUtc": 0,
+              "endUtc": 2,
+              "waitingOn": "Lagos"
+            },
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "Lagos"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-18T09:05:00.000Z",
+              "utcHours": 9.083333333333334,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.3333333333333333
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19",
+          "tax": [],
+          "events": [],
+          "recency": 0.6666666666666666
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20",
+          "tax": [],
+          "events": [],
+          "recency": 1
+        }
+      ],
+      "handoffAt": "2026-11-17T19:20:00.000Z",
+      "unblockedBy": {
+        "displayName": "Tolu Adebayo",
+        "city": "Lagos",
+        "awake": false,
+        "status": "asleep"
+      },
+      "hoursThisWeek": 12.7,
+      "nearMiss": null,
+      "overlap": {
+        "state": "missed",
+        "personName": "Tolu Adebayo",
+        "firstName": "Tolu",
+        "key": "SUN-5",
+        "windowStart": "2026-11-20T08:00:00.000Z",
+        "windowEnd": "2026-11-20T17:00:00.000Z",
+        "minutesAgo": 300,
+        "copy": "missed Tolu by 5 h"
+      }
+    },
+    {
+      "key": "SUN-6",
+      "summary": "Keep the dark brief theme",
+      "hours": 7.3,
+      "waitingOn": "Lagos",
+      "source": "demo",
+      "days": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17",
+          "tax": [],
+          "events": [],
+          "recency": 0
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18",
+          "tax": [
+            {
+              "startUtc": 0.6666666666666666,
+              "endUtc": 2,
+              "waitingOn": "Lagos"
+            },
+            {
+              "startUtc": 2,
+              "endUtc": 8,
+              "waitingOn": "Lagos"
+            }
+          ],
+          "events": [
+            {
+              "at": "2026-11-18T00:40:00.000Z",
+              "utcHours": 0.6666666666666666,
+              "type": "comment",
+              "label": "Alex Chen"
+            },
+            {
+              "at": "2026-11-18T09:20:00.000Z",
+              "utcHours": 9.333333333333334,
+              "type": "comment",
+              "label": "Tolu Adebayo"
+            },
+            {
+              "at": "2026-11-18T10:30:00.000Z",
+              "utcHours": 10.5,
+              "type": "created",
+              "label": "Tolu Adebayo"
+            }
+          ],
+          "recency": 0.3333333333333333
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19",
+          "tax": [],
+          "events": [],
+          "recency": 0.6666666666666666
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20",
+          "tax": [],
+          "events": [],
+          "recency": 1
+        }
+      ],
+      "handoffAt": "2026-11-18T00:40:00.000Z",
+      "unblockedBy": {
+        "displayName": "Tolu Adebayo",
+        "city": "Lagos",
+        "awake": false,
+        "status": "asleep"
+      },
+      "hoursThisWeek": 7.3,
+      "nearMiss": null,
+      "overlap": {
+        "state": "missed",
+        "personName": "Tolu Adebayo",
+        "firstName": "Tolu",
+        "key": "SUN-6",
+        "windowStart": "2026-11-20T08:00:00.000Z",
+        "windowEnd": "2026-11-20T17:00:00.000Z",
+        "minutesAgo": 300,
+        "copy": "missed Tolu by 5 h"
+      }
+    }
+  ],
+  "week": {
+    "start": "2026-11-15T23:00:00.000Z",
+    "end": "2026-11-22T23:00:00.000Z",
+    "through": "2026-11-20T22:00:00.000Z",
+    "label": "16–20 November 2026"
+  }
+}

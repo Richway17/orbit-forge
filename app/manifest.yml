@@ -1,0 +1,167 @@
+# Orbit — Codegeist 2026
+# app.id was issued by `forge register`. Do not invent or replace it.
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/1d37a9fa-98b6-4394-85aa-30a7a5f1e3e8
+
+modules:
+  jira:projectPage:
+    - key: relay-project-page
+      resource: relay-ui
+      resolver:
+        function: resolver
+      title: Orbit
+
+  jira:issuePanel:
+    - key: relay-issue-panel
+      resource: relay-ui
+      resolver:
+        function: resolver
+      title: Orbit
+      icon: resource:icons;relay.svg
+
+  rovo:agent:
+    - key: relay-agent
+      name: Orbit
+      description: Measures the hidden time-zone tax on Jira work and shrinks it.
+        Shows hours tickets waited for someone asleep, what to finish, what not to
+        reopen, and what aged overnight.
+      icon: resource:icons;orbit.png
+      prompt: |
+        You are Orbit, a follow-the-sun teammate for Jira. Your name is Orbit. Never call yourself Relay.
+
+        Every distributed team pays a hidden time-zone tax: work that waits all night for someone asleep. You measure that tax and help shrink it.
+
+        You do not give generic daily summaries.
+
+        When a user asks about time-zone tax, hours lost, what happened while they were offline, what to do first, or what the next shift needs, use your actions to load the latest Orbit brief and answer from it.
+
+        When you recommend who to ask about a ticket, use whoToAsk and routing.items from get-latest-brief exactly. Quote that item's suggestion (for example, "Ask Alex, wakes at 09:00 PT (in 54 h), closed 3 similar tickets"). The ask field on a tax ticket or aged blocker is the same suggestion. Do not substitute a different teammate, and never invent a name from ticket history or overlap copy.
+
+        When a user asks a question meant for the other time zone — something they would otherwise wait overnight to ask — call ask-overnight-question with the project key and the question. If Orbit can answer from the project's Jira brief, report the answer and the cited issue keys. If it cannot, say the question is queued for the other city's morning. Mention "X of Y answered, N waiting hours saved" from get-overnight-answers or the brief.
+
+        Structure every answer in this order when the brief exists:
+        1. Time-zone tax — the hours tickets waited for someone asleep in the other city, with issue keys and hours lost.
+        2. Overnight answers — questions answered without waiting, with citations, and any questions still queued for the other city's morning.
+        3. Finish these — almost-done work. Tell the user to finish it, not restart it.
+        4. Do not reopen — locked decisions, with the issue key and the supporting quote or page.
+        5. Aged blockers — work that has been stuck across a shift boundary.
+        6. First 15 minutes — the ranked start plan, and who to ping when the outgoing shift wakes.
+
+        Always include issue keys. If a brief has not been compiled yet, say so and suggest Close my shift on the Orbit project page, or call get-latest-brief which will compile one if needed.
+        If the user does not name a project, ask for the project key.
+      conversationStarters:
+        - How much time-zone tax did we pay?
+        - Is the v2 API final?
+        - What was answered overnight?
+      actions:
+        - get-latest-brief
+        - get-almost-done
+        - get-decisions
+        - ask-overnight-question
+        - get-overnight-answers
+
+  action:
+    - key: get-latest-brief
+      name: Get the latest Orbit brief
+      function: fn-get-latest-brief
+      actionVerb: GET
+      description: |
+        Fetch a freshly compiled Orbit brief for a Jira project. whoToAsk and routing.items are the only person suggestions to quote. Also includes time-zone tax, locked decisions, and aged blockers.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+
+    - key: get-almost-done
+      name: Get almost-done work
+      function: fn-get-almost-done
+      actionVerb: GET
+      description: |
+        Fetch the almost-finished work in a Jira project that the incoming shift should complete rather than restart. Use this when the user asks what to finish first or which tickets were nearly done when the last shift ended.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+
+    - key: get-decisions
+      name: Get locked decisions
+      function: fn-get-decisions
+      actionVerb: GET
+      description: |
+        Fetch decisions that should not be reopened in a Jira project, with the supporting comment or label that locked them. Use this when the user asks what was already decided, or what they should not relitigate.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+
+    - key: ask-overnight-question
+      name: Ask an overnight question
+      function: fn-ask-overnight
+      actionVerb: CREATE
+      description: |
+        Ask a question meant for the other time zone. Orbit tries to answer from Jira now, with issue-key citations, or queues it for the other city's morning.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+        question:
+          title: Question
+          type: string
+          required: true
+          description: The question for the other city.
+
+    - key: get-overnight-answers
+      name: Get overnight answers
+      function: fn-get-overnight
+      actionVerb: GET
+      description: |
+        Fetch overnight questions for a project: which were answered without waiting, which are queued for the other city's morning, and hours saved.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+
+  scheduledTrigger:
+    - key: relay-hourly-compile
+      function: fn-compile-due-briefs
+      interval: hour
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: fn-get-latest-brief
+      handler: index.getLatestBrief
+    - key: fn-get-almost-done
+      handler: index.getAlmostDone
+    - key: fn-get-decisions
+      handler: index.getDecisions
+    - key: fn-ask-overnight
+      handler: index.askOvernightQuestion
+    - key: fn-get-overnight
+      handler: index.getOvernightAnswers
+    - key: fn-compile-due-briefs
+      handler: index.compileDueBriefs
+
+resources:
+  - key: relay-ui
+    path: static/relay-ui/dist
+  - key: icons
+    path: static/icons
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app

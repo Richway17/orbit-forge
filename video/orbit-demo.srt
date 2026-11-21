@@ -1,0 +1,264 @@
+1
+00:00:04,000 --> 00:00:07,828
+Every distributed team pays a hidden
+time-zone tax: work that waits all night
+
+2
+00:00:07,888 --> 00:00:11,776
+for someone who is already asleep.
+
+3
+00:00:12,196 --> 00:00:15,412
+Orbit measures that tax, and helps you
+shrink it.
+
+4
+00:00:15,832 --> 00:00:21,364
+This is a Lagos to San Francisco handoff.
+It is eleven in the evening in Lagos. In
+
+5
+00:00:21,424 --> 00:00:27,016
+San Francisco, it is two in the afternoon,
+and Alex still has time on the clock.
+
+6
+00:00:27,636 --> 00:00:29,700
+Start with the weekly receipt.
+
+7
+00:00:30,120 --> 00:00:34,636
+This week, tickets in this project waited
+one hundred and fifty-eight hours for the
+
+8
+00:00:34,696 --> 00:00:39,212
+other city — only the weekday hours when
+the people they needed were off shift.
+
+9
+00:00:39,272 --> 00:00:43,848
+Weekends do not count. A city’s own
+overnight does not count.
+
+10
+00:00:44,268 --> 00:00:48,408
+Against that, three questions were
+answered overnight, which saved one
+
+11
+00:00:48,468 --> 00:00:52,668
+hundred and seventy-four hours of waiting
+for Lagos’s Monday morning.
+
+12
+00:00:53,088 --> 00:00:56,844
+And here is the near-miss: Alex came
+online eighty minutes after the staging
+
+13
+00:00:56,904 --> 00:01:00,660
+certificate was handed off. That is time
+Orbit can now show, so the next handoff
+
+14
+00:01:00,720 --> 00:01:04,536
+does not miss him.
+
+15
+00:01:05,156 --> 00:01:09,068
+The meter underneath is the tax itself,
+ticket by ticket.
+
+16
+00:01:09,488 --> 00:01:13,700
+The tallest bar is the staging
+certificate. It sat with San Francisco
+
+17
+00:01:13,760 --> 00:01:18,032
+after Lagos had gone home, through more
+than one working week.
+
+18
+00:01:18,452 --> 00:01:22,760
+Because Alex is still awake, Orbit does
+not only look backward. It counts down the
+
+19
+00:01:22,820 --> 00:01:27,188
+time left to move this ticket while he is
+still on shift.
+
+20
+00:01:27,608 --> 00:01:32,420
+When that window closes, the line flips to
+a near-miss — how many minutes you missed
+
+21
+00:01:32,480 --> 00:01:37,352
+him by. That is the difference between a
+report and a chance to act tonight.
+
+22
+00:01:37,972 --> 00:01:40,984
+Knowing that San Francisco is awake is not
+enough. You need the person who actually
+
+23
+00:01:41,044 --> 00:01:44,116
+knows the work.
+
+24
+00:01:44,536 --> 00:01:48,040
+Orbit looks at assignees, commenters,
+component leads, and similar tickets that
+
+25
+00:01:48,100 --> 00:01:51,664
+have already been closed.
+
+26
+00:01:52,084 --> 00:01:55,576
+Alex closed three certificates like this
+one, and he is on shift, so the brief
+
+27
+00:01:55,636 --> 00:01:59,188
+says: ask Alex now.
+
+28
+00:01:59,608 --> 00:02:03,592
+The legal question has no one awake with
+evidence, so it does not pretend. It tells
+
+29
+00:02:03,652 --> 00:02:07,696
+you to ask Tolu, and when he wakes.
+
+30
+00:02:08,116 --> 00:02:11,140
+The card is honest about the demo history
+used for those closed tickets. Live
+
+31
+00:02:11,200 --> 00:02:14,284
+comments still count.
+
+32
+00:02:14,904 --> 00:02:18,168
+The other way to shrink the tax is not to
+wait at all.
+
+33
+00:02:18,588 --> 00:02:23,832
+Three questions that would have sat until
+Lagos morning were answered from the brief
+
+34
+00:02:23,892 --> 00:02:29,136
+itself — locked decisions and almost-done
+work, each with an issue key as a
+
+35
+00:02:29,196 --> 00:02:34,500
+citation. One question is still queued,
+because Orbit could not support an answer.
+
+36
+00:02:34,920 --> 00:02:38,712
+Watch one live. Is the v2 API final?
+
+37
+00:02:39,132 --> 00:02:43,088
+Orbit does not summarise the day. It
+answers from the decision already on the
+
+38
+00:02:43,148 --> 00:02:47,104
+ticket, and it shows you the key. If it
+cannot, it will say so, and hold the
+
+39
+00:02:47,164 --> 00:02:51,180
+question for the other city’s morning.
+
+40
+00:02:51,600 --> 00:02:56,436
+You can ask the same question of Orbit in
+Rovo. How much time-zone tax did we pay?
+
+41
+00:02:56,496 --> 00:03:01,392
+It reads the brief, and it answers with
+the hours and the issue keys.
+
+42
+00:03:02,012 --> 00:03:04,556
+Finally, a number you can argue with.
+
+43
+00:03:04,976 --> 00:03:08,660
+The handoff score is not a vanity total.
+Forty-five points for a ready brief,
+
+44
+00:03:08,720 --> 00:03:12,404
+twenty-five for tax recovered, thirty for
+the next shift actually confirming the
+
+45
+00:03:12,464 --> 00:03:16,208
+handover.
+
+46
+00:03:16,628 --> 00:03:21,896
+Until San Francisco accepts, the third leg
+is empty, and the score is provisional —
+
+47
+00:03:21,956 --> 00:03:27,284
+ninety, and strong, because overnight
+answers covered the week’s tax.
+
+48
+00:03:27,704 --> 00:03:29,576
+Click Accept the baton.
+
+49
+00:03:29,996 --> 00:03:35,160
+The score becomes ninety-three, validated
+by San Francisco. If the handover had been
+
+50
+00:03:35,220 --> 00:03:40,384
+wrong, Flag handover would still take the
+baton, and the score would fall. The
+
+51
+00:03:40,444 --> 00:03:45,668
+two-week trend is seeded so you can see
+the shape; today’s bar is this verdict.
+
+52
+00:03:46,288 --> 00:03:48,616
+Orbit does not add another standup.
+
+53
+00:03:49,036 --> 00:03:52,536
+It bills the hours work spent waiting for
+someone asleep — and it gives you the
+
+54
+00:03:52,596 --> 00:03:56,096
+receipt, the countdown, the right person,
+and a score the next city has to stand
+
+55
+00:03:56,156 --> 00:03:59,716
+behind.
+
+56
+00:04:00,136 --> 00:04:02,896
+That is the tax. Now you can shrink it.
+

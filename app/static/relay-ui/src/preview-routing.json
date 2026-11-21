@@ -1,0 +1,64 @@
+{
+  "headline": "2 of 3 can be asked now.",
+  "items": [
+    {
+      "id": "SUN-8",
+      "key": "SUN-8",
+      "kind": "blocker",
+      "summary": "Staging certificate expired",
+      "suggestion": {
+        "displayName": "Alex Chen",
+        "firstName": "Alex",
+        "accountId": null,
+        "city": "San Francisco",
+        "state": "awake",
+        "wakesAt": null,
+        "wakesLocal": null,
+        "reason": "closed 3 similar tickets",
+        "knowledgeScore": 9,
+        "similarCount": 3,
+        "copy": "Ask Alex, awake now, closed 3 similar tickets"
+      }
+    },
+    {
+      "id": "SUN-7",
+      "key": "SUN-7",
+      "kind": "blocker",
+      "summary": "Waiting on copy from the client",
+      "suggestion": {
+        "displayName": "Alex Chen",
+        "firstName": "Alex",
+        "accountId": null,
+        "city": "San Francisco",
+        "state": "awake",
+        "wakesAt": null,
+        "wakesLocal": null,
+        "reason": "closed 2 similar tickets",
+        "knowledgeScore": 6,
+        "similarCount": 2,
+        "copy": "Ask Alex, awake now, closed 2 similar tickets"
+      }
+    },
+    {
+      "id": "q-legal",
+      "key": null,
+      "kind": "question",
+      "summary": "Has legal signed off on the terms of service?",
+      "suggestion": {
+        "displayName": "Tolu Adebayo",
+        "firstName": "Tolu",
+        "accountId": null,
+        "city": "Lagos",
+        "state": "asleep",
+        "wakesAt": "2026-11-23T08:00:00.000Z",
+        "wakesLocal": "09:00 WAT",
+        "reason": null,
+        "knowledgeScore": 0,
+        "similarCount": 0,
+        "copy": "Ask Tolu, wakes at 09:00 WAT (in 58 h)"
+      }
+    }
+  ],
+  "simulated": true,
+  "disclaimer": "Demo knowledge is reconstructed. Closed-ticket history used for routing is seeded, because Jira cannot backdate a Done changelog."
+}

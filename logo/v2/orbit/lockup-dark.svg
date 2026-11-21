@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" role="img" aria-label="Relay lockup">
+  <rect width="200" height="40" fill="#0B0B0E"/>
+  <g transform="translate(4,4)">
+  <path d="M 21.302 20.944 A 7.25 7.25 0 1 1 21.302 11.056" stroke="#2EBD85" stroke-width="3.75" stroke-linecap="round" fill="none"/>
+  <rect x="21.375" y="13.200" width="3.750" height="5.600" rx="1.875" fill="#2EBD85"/>
+  </g>
+  <text x="46" y="29" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.8" fill="#FFFFFF">Relay</text>
+</svg>

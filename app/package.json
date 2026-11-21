@@ -1,0 +1,19 @@
+{
+  "name": "orbit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orbit \u2014 measures the time-zone tax on Jira work and helps shrink it. A Codegeist 2026 Forge app.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "forge lint",
+    "build:ui": "npm --prefix static/relay-ui install && npm --prefix static/relay-ui run build",
+    "build": "npm run build:ui"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.0",
+    "@forge/bridge": "^7.3.0",
+    "@forge/kvs": "^2.1.2",
+    "@forge/react": "^12.5.0",
+    "@forge/resolver": "^2.0.2"
+  }
+}

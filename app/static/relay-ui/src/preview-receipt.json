@@ -1,0 +1,50 @@
+{
+  "weekStart": "2026-11-15T23:00:00.000Z",
+  "weekEnd": "2026-11-22T23:00:00.000Z",
+  "through": "2026-11-20T22:00:00.000Z",
+  "weekLabel": "16–20 November 2026",
+  "cityPair": "Lagos → San Francisco",
+  "hoursLost": 158,
+  "hoursSaved": 174,
+  "headline": "This week: 158 hours lost to the time-zone gap, 174 hours saved overnight.",
+  "nearMisses": [
+    {
+      "key": "SUN-8",
+      "summary": "Staging certificate expired",
+      "personName": "Alex Chen",
+      "firstName": "Alex",
+      "minutes": 80,
+      "kind": "came-online-after",
+      "copy": "Alex was online 80 min after the handoff",
+      "handoffAt": "2026-11-18T15:40:00.000Z",
+      "windowStart": "2026-11-18T17:00:00.000Z",
+      "windowEnd": "2026-11-19T02:00:00.000Z"
+    },
+    {
+      "key": "SUN-7",
+      "summary": "Waiting on copy from the client",
+      "personName": "Alex Chen",
+      "firstName": "Alex",
+      "minutes": 70,
+      "kind": "came-online-after",
+      "copy": "Alex was online 70 min after the handoff",
+      "handoffAt": "2026-11-18T15:50:00.000Z",
+      "windowStart": "2026-11-18T17:00:00.000Z",
+      "windowEnd": "2026-11-19T02:00:00.000Z"
+    },
+    {
+      "key": "SUN-2",
+      "summary": "Typography tokens",
+      "personName": "Tolu Adebayo",
+      "firstName": "Tolu",
+      "minutes": 440,
+      "kind": "came-online-after",
+      "copy": "Tolu was online 7 h 20 min after the handoff",
+      "handoffAt": "2026-11-20T00:40:00.000Z",
+      "windowStart": "2026-11-20T08:00:00.000Z",
+      "windowEnd": "2026-11-20T17:00:00.000Z"
+    }
+  ],
+  "simulated": true,
+  "disclaimer": "Demo history is reconstructed. Jira cannot backdate changelog entries, so these timelines come from Orbit demo stamps on each ticket."
+}

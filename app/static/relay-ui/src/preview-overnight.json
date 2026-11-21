@@ -1,0 +1,104 @@
+{
+  "headline": "3 of 4 answered, 174 waiting hours saved.",
+  "answeredCount": 3,
+  "queuedCount": 1,
+  "total": 4,
+  "hoursSaved": 174,
+  "waitingFor": "Lagos",
+  "nextMorning": "2026-11-23T08:00:00.000Z",
+  "questions": [
+    {
+      "id": "q-api-v2",
+      "projectKey": "SUN",
+      "question": "Is the v2 API final?",
+      "askedAt": "2026-11-20T22:00:00.000Z",
+      "askedBy": {
+        "displayName": "Alex Chen"
+      },
+      "askedFrom": "San Francisco",
+      "waitingFor": "Lagos",
+      "deliverAt": "2026-11-23T08:00:00.000Z",
+      "status": "answered",
+      "answer": "Yes — this was already decided. “Decision: we are staying on API v2 — do not reopen.” (SUN-5) Do not reopen it.",
+      "citations": [
+        {
+          "key": "SUN-5",
+          "quote": "Decision: we are staying on API v2 — do not reopen.",
+          "source": "decision",
+          "url": null
+        }
+      ],
+      "hoursSaved": 58,
+      "confidence": 1.05,
+      "source": "orbit"
+    },
+    {
+      "id": "q-dark-theme",
+      "projectKey": "SUN",
+      "question": "Should the brief follow Jira’s light theme?",
+      "askedAt": "2026-11-20T22:00:00.000Z",
+      "askedBy": {
+        "displayName": "Alex Chen"
+      },
+      "askedFrom": "San Francisco",
+      "waitingFor": "Lagos",
+      "deliverAt": "2026-11-23T08:00:00.000Z",
+      "status": "answered",
+      "answer": "Yes — this was already decided. “Decision: the Orbit brief stays dark in both Jira themes — do not reopen.” (SUN-6) Do not reopen it.",
+      "citations": [
+        {
+          "key": "SUN-6",
+          "quote": "Decision: the Orbit brief stays dark in both Jira themes — do not reopen.",
+          "source": "decision",
+          "url": null
+        }
+      ],
+      "hoursSaved": 58,
+      "confidence": 1.15,
+      "source": "orbit"
+    },
+    {
+      "id": "q-typography",
+      "projectKey": "SUN",
+      "question": "What’s left on typography tokens?",
+      "askedAt": "2026-11-20T22:00:00.000Z",
+      "askedBy": {
+        "displayName": "Alex Chen"
+      },
+      "askedFrom": "San Francisco",
+      "waitingFor": "Lagos",
+      "deliverAt": "2026-11-23T08:00:00.000Z",
+      "status": "answered",
+      "answer": "This is almost done on the outgoing shift. “Tolu: Almost there. Please finish these typography tokens first thing in San Francisco.” (SUN-2) Finish it — do not restart it.",
+      "citations": [
+        {
+          "key": "SUN-2",
+          "quote": "Tolu: Almost there. Please finish these typography tokens first thing in San Francisco.",
+          "source": "finish",
+          "url": null
+        }
+      ],
+      "hoursSaved": 58,
+      "confidence": 1.12,
+      "source": "orbit"
+    },
+    {
+      "id": "q-legal",
+      "projectKey": "SUN",
+      "question": "Has legal signed off on the terms of service?",
+      "askedAt": "2026-11-20T22:00:00.000Z",
+      "askedBy": {
+        "displayName": "Alex Chen"
+      },
+      "askedFrom": "San Francisco",
+      "waitingFor": "Lagos",
+      "deliverAt": "2026-11-23T08:00:00.000Z",
+      "status": "queued",
+      "answer": null,
+      "citations": [],
+      "hoursSaved": 0,
+      "confidence": 0.1,
+      "source": "orbit"
+    }
+  ]
+}
