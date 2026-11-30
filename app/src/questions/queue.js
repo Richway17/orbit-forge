@@ -43,8 +43,35 @@ function formatHours(hours) {
   return rounded === 1 ? '1 hour' : `${rounded} hours`;
 }
 
+// Seeded demo questions have no real ask time. Their saved hours are
+// recomputed from now on every load, so a demo seeded near a weekend does
+// not keep crediting the weekend after the clock moves on. Questions people
+// actually ask keep the hours saved at the moment they were answered.
+const DEMO_QUESTION_IDS = new Set(['q-api-v2', 'q-dark-theme', 'q-typography', 'q-legal']);
+
+function isDemoQuestion(item) {
+  return Boolean(item && (item.demo === true || (DEMO_QUESTION_IDS.has(item.id) && item.source === 'orbit')));
+}
+
+function refreshDemoQuestions(records, { brief, shifts, now }) {
+  const instant = now instanceof Date ? now : new Date(now);
+  const target = waitingForShift(brief, shifts, instant);
+  const morning = nextWeekdayShiftStart(target, instant);
+  return records.map((item) => {
+    if (!isDemoQuestion(item)) return item;
+    return {
+      ...item,
+      demo: true,
+      askedAt: instant.toISOString(),
+      waitingFor: (target && target.name) || item.waitingFor || null,
+      deliverAt: morning ? morning.toISOString() : item.deliverAt || null,
+      hoursSaved: item.status === 'answered' ? hoursUntil(morning, instant) : 0,
+    };
+  });
+}
+
 function summarizeOvernight(records = [], { brief, shifts = DEFAULT_SHIFTS, now = new Date() } = {}) {
-  const items = Array.isArray(records) ? records : [];
+  const items = refreshDemoQuestions(Array.isArray(records) ? records : [], { brief, shifts, now });
   const answered = items.filter((item) => item.status === 'answered');
   const queued = items.filter((item) => item.status === 'queued');
   const hoursSaved = Math.round(answered.reduce((sum, item) => sum + (Number(item.hoursSaved) || 0), 0));
@@ -114,6 +141,9 @@ async function saveOvernight(kvs, projectKey, records) {
 
 module.exports = {
   overnightKey,
+  DEMO_QUESTION_IDS,
+  isDemoQuestion,
+  refreshDemoQuestions,
   nextWeekdayShiftStart,
   hoursUntil,
   waitingForShift,

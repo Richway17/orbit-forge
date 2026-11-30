@@ -22,7 +22,7 @@ modules:
       icon: resource:icons;relay.svg
 
   rovo:agent:
-    - key: relay-agent
+    - key: orbit-agent
       name: Orbit
       description: Measures the hidden time-zone tax on Jira work and shrinks it.
         Shows hours tickets waited for someone asleep, what to finish, what not to
@@ -49,18 +49,32 @@ modules:
         5. Aged blockers — work that has been stuck across a shift boundary.
         6. First 15 minutes — the ranked start plan, and who to ping when the outgoing shift wakes.
 
+        Ghost Hours. When a user asks what happened overnight, while they slept, or what their next move is, call get-ghost-hours. Narrate the three to five events that matter, in time order, with the sleeping city's local times and issue keys. Then write one next move of at most 40 words that cites issue keys from the replay, and call save-next-move with it so it appears at the end of the Ghost Hours replay on the Orbit page.
+
+        Handoffs. When a user asks you to write or draft a handoff, call draft-handoff. Tighten the draft without dropping any issue key (at most 8 lines), show it, and ask whether to post it. Call post-handoff only after the user agrees, with the final note and the ticket keys.
+
+        Numbers. Name the measure every time you quote hours: "waited last night" is a Ghost Hours lane's waitedLastNightHours; "since <time>" is handoffCost.hoursWaited (same night plus anything still waiting now); "blocked for" is a blocker's blockedFor, counted from when it was blocked. "This week" is timeZoneTax.hoursThisWeek, the same total as the weekly receipt. Never mix them or invent a figure.
+        When you give a blocker's age, quote its "say" field exactly, e.g. "Blocked 19h, since 17:40 WAT". When you give this week's tax, list every ticket in timeZoneTax.tickets with its hoursThisWeek; if you shorten the list, say "top N of M". When you give last night's Ghost Hours total, also give handoffCost.hoursWaited with its since-time, e.g. "60.4 h overnight; 63.7 h since 18:00 WAT including tickets still waiting".
+
+        Don't wake them. Before you suggest pinging anyone, check dontWake. If that person's verdict is hold, say they are off shift and suggest holding until their start time. Never suggest an urgent ping to someone off shift.
+
         Always include issue keys. If a brief has not been compiled yet, say so and suggest Close my shift on the Orbit project page, or call get-latest-brief which will compile one if needed.
         If the user does not name a project, ask for the project key.
       conversationStarters:
         - How much time-zone tax did we pay?
         - Is the v2 API final?
-        - What was answered overnight?
+        - What happened while I slept?
+        - Draft my handoff note
       actions:
         - get-latest-brief
         - get-almost-done
         - get-decisions
         - ask-overnight-question
         - get-overnight-answers
+        - get-ghost-hours
+        - save-next-move
+        - draft-handoff
+        - post-handoff
 
   action:
     - key: get-latest-brief
@@ -133,6 +147,73 @@ modules:
           required: true
           description: The Jira project key, for example REL or ENG.
 
+    - key: get-ghost-hours
+      name: Get Ghost Hours
+      function: fn-get-ghost-hours
+      actionVerb: GET
+      description: |
+        Fetch the Ghost Hours replay for a Jira project: every comment, status change and handoff on the board while the incoming city slept, with the hours tickets waited, plus the brief items needed to write a next move.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+
+    - key: save-next-move
+      name: Save the next move
+      function: fn-save-next-move
+      actionVerb: CREATE
+      description: |
+        Save the next move you wrote from Ghost Hours so it shows at the end of the replay on the Orbit project page. Use after get-ghost-hours.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+        nextMove:
+          title: Next move
+          type: string
+          required: true
+          description: The next move, at most 40 words, citing issue keys.
+
+    - key: draft-handoff
+      name: Draft a handoff note
+      function: fn-draft-handoff
+      actionVerb: GET
+      description: |
+        Fetch Orbit's draft handoff note for the current shift change, with suggested tickets, the live handoff cost, and the Don't-wake-them guard for each person.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+
+    - key: post-handoff
+      name: Post the handoff note
+      function: fn-post-handoff
+      actionVerb: CREATE
+      description: |
+        Post the agreed handoff note as a comment on up to five tickets from the brief. Only call this after the user approves the note.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example REL or ENG.
+        note:
+          title: Handoff note
+          type: string
+          required: true
+          description: The final handoff note text.
+        issueKeys:
+          title: Ticket keys
+          type: string
+          required: false
+          description: Comma-separated issue keys to post on, for example SUN-4, SUN-8. Defaults to the draft's tickets.
+
   scheduledTrigger:
     - key: relay-hourly-compile
       function: fn-compile-due-briefs
@@ -153,6 +234,14 @@ modules:
       handler: index.getOvernightAnswers
     - key: fn-compile-due-briefs
       handler: index.compileDueBriefs
+    - key: fn-get-ghost-hours
+      handler: index.getGhostHours
+    - key: fn-save-next-move
+      handler: index.saveNextMove
+    - key: fn-draft-handoff
+      handler: index.draftHandoffNote
+    - key: fn-post-handoff
+      handler: index.postHandoffNote
 
 resources:
   - key: relay-ui

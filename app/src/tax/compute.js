@@ -1,6 +1,7 @@
 'use strict';
 
 const { isInShift, zonedParts, HOUR_MS, DEFAULT_SHIFTS } = require('../brief/shifts');
+const { inferHandoffEvents, hasZoneSignal } = require('./infer');
 
 const WEEKEND = new Set(['Sat', 'Sun']);
 const DONE_RE = /^(done|closed|resolved|complete|cancelled|canceled)$/i;
@@ -291,7 +292,7 @@ function computeProjectTax({
     const key = issue.key;
     if (!key) continue;
     const history = histories[key] || issue.taxHistory || null;
-    const events = eventsForIssue(issue, commentsByIssue[key] || issue.comments || [], history);
+    const events = eventsForIssue(issue, commentsByIssue[key] || issue.comments || [], history, shifts);
     if (!events.length) continue;
     const result = computeTicketTax({
       events,
@@ -335,9 +336,12 @@ function computeProjectTax({
   };
 }
 
-function eventsForIssue(issue, comments, history) {
+function eventsForIssue(issue, comments, history, shifts) {
   if (history && Array.isArray(history.events) && history.events.length) {
     return history.events;
+  }
+  if (shifts && hasZoneSignal(issue, comments)) {
+    return inferHandoffEvents(issue, comments, shifts);
   }
   const events = [];
   if (issue.created) {

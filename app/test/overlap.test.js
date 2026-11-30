@@ -53,7 +53,7 @@ describe('computeOverlap', () => {
     const ticket = certTicket(NOW);
     const missed = computeOverlap(ticket, { shifts: DEFAULT_SHIFTS, now: MISSED_80 });
     assert.equal(missed.state, 'missed');
-    assert.equal(missed.copy, 'missed Alex by 80 min');
+    assert.equal(missed.copy, 'Missed Alex: off shift since 18:00 PT, back 09:00 PT');
     assert.equal(missed.minutesAgo, 80);
   });
 
@@ -66,7 +66,7 @@ describe('computeOverlap', () => {
     });
     const overlap = computeOverlap(tax.tickets[0], { shifts: DEFAULT_SHIFTS, now: NOW });
     assert.equal(overlap.state, 'missed');
-    assert.equal(overlap.copy, 'missed Tolu by 5 h');
+    assert.equal(overlap.copy, 'Missed Tolu: off shift since 18:00 WAT, back 09:00 WAT');
   });
 });
 
@@ -79,7 +79,7 @@ describe('liveOverlap', () => {
     assert.equal(later.copy, '47 min left to move SUN-8 while Alex is still awake');
     const closed = liveOverlap(seed, MISSED_80);
     assert.equal(closed.state, 'missed');
-    assert.equal(closed.copy, 'missed Alex by 80 min');
+    assert.equal(closed.copy, 'Missed Alex: off shift since 18:00 PT');
   });
 });
 

@@ -69,6 +69,53 @@ function buildDemoTrend({ now = new Date(), timeZone = 'Africa/Lagos', todayScor
   });
 }
 
+function mondayOf(dateStr) {
+  const d = new Date(`${dateStr}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return null;
+  const back = (d.getUTCDay() + 6) % 7;
+  return new Date(d.getTime() - back * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+/**
+ * Weekly Handoff Score: the mean of this week's daily handoff scores against
+ * last week's, with the best and weakest handoff named by day.
+ */
+function weeklyScore(points) {
+  const list = (Array.isArray(points) ? points : []).filter((p) => p && p.date && Number.isFinite(Number(p.score)));
+  if (!list.length) return null;
+  const weeks = new Map();
+  for (const point of list) {
+    const monday = mondayOf(point.date);
+    if (!monday) continue;
+    if (!weeks.has(monday)) weeks.set(monday, []);
+    weeks.get(monday).push(point);
+  }
+  const ordered = [...weeks.keys()].sort();
+  const thisKey = ordered[ordered.length - 1];
+  const lastKey = ordered.length > 1 ? ordered[ordered.length - 2] : null;
+  const mean = (rows) => Math.round(rows.reduce((sum, p) => sum + Number(p.score), 0) / rows.length);
+  const thisWeek = weeks.get(thisKey);
+  const score = mean(thisWeek);
+  const previous = lastKey ? mean(weeks.get(lastKey)) : null;
+  const delta = previous == null ? null : score - previous;
+  const best = thisWeek.reduce((a, b) => (Number(b.score) > Number(a.score) ? b : a));
+  const worst = thisWeek.reduce((a, b) => (Number(b.score) < Number(a.score) ? b : a));
+  let headline = `Week score ${score}.`;
+  if (delta > 0) headline = `Week score ${score}, up ${delta} on last week.`;
+  else if (delta < 0) headline = `Week score ${score}, down ${Math.abs(delta)} on last week.`;
+  else if (delta === 0) headline = `Week score ${score}, level with last week.`;
+  return {
+    weekOf: thisKey,
+    score,
+    previous,
+    delta,
+    days: thisWeek.length,
+    best: { label: best.label, score: Number(best.score) },
+    worst: { label: worst.label, score: Number(worst.score) },
+    headline,
+  };
+}
+
 function summarizeTrend(points, { simulated = false } = {}) {
   const list = Array.isArray(points) ? points : [];
   const first = list[0];
@@ -86,6 +133,7 @@ function summarizeTrend(points, { simulated = false } = {}) {
   return {
     headline,
     points: list,
+    weekly: weeklyScore(list),
     simulated,
     disclaimer: simulated || list.some((point) => point.seeded) ? TREND_DISCLAIMER : null,
   };
@@ -107,5 +155,6 @@ module.exports = {
   recentWeekdays,
   buildDemoTrend,
   summarizeTrend,
+  weeklyScore,
   mergeToday,
 };

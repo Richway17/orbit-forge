@@ -1,0 +1,1592 @@
+{
+  "projectKey": "SUN",
+  "generatedAt": "2026-11-30T11:18:00.000Z",
+  "outgoingShift": {
+    "id": "us-west",
+    "name": "San Francisco",
+    "timezone": "America/Los_Angeles",
+    "start": "09:00",
+    "end": "18:00",
+    "endedAt": "2026-11-30T02:00:00.000Z",
+    "endedLocal": "18:00"
+  },
+  "incomingShift": {
+    "id": "lagos",
+    "name": "Lagos",
+    "timezone": "Africa/Lagos",
+    "start": "09:00",
+    "end": "18:00",
+    "startsAt": "2026-12-01T08:00:00.000Z",
+    "startsLocal": "09:00"
+  },
+  "finishThese": [
+    {
+      "key": "SUN-1",
+      "summary": "Caption renderer polish",
+      "assignee": {
+        "accountId": "tolu",
+        "displayName": "Tolu Adebayo",
+        "timeZone": "Africa/Lagos"
+      },
+      "status": "in review",
+      "reasons": [
+        "Status is In Review",
+        "Marked for handoff"
+      ],
+      "score": 80
+    },
+    {
+      "key": "SUN-3",
+      "summary": "Webhook retry queue",
+      "assignee": {
+        "accountId": "tolu",
+        "displayName": "Tolu Adebayo",
+        "timeZone": "Africa/Lagos"
+      },
+      "status": "in review",
+      "reasons": [
+        "Status is In Review",
+        "Marked for handoff"
+      ],
+      "score": 80
+    },
+    {
+      "key": "SUN-2",
+      "summary": "Typography tokens",
+      "assignee": {
+        "accountId": "tolu",
+        "displayName": "Tolu Adebayo",
+        "timeZone": "Africa/Lagos"
+      },
+      "status": "in progress",
+      "reasons": [
+        "Marked for handoff"
+      ],
+      "score": 40
+    },
+    {
+      "key": "SUN-4",
+      "summary": "Session timeout copy",
+      "assignee": {
+        "accountId": "tolu",
+        "displayName": "Tolu Adebayo",
+        "timeZone": "Africa/Lagos"
+      },
+      "status": "in progress",
+      "reasons": [
+        "Marked for handoff"
+      ],
+      "score": 40
+    }
+  ],
+  "doNotReopen": [
+    {
+      "issueKey": "SUN-5",
+      "summary": "Pick an API version",
+      "quote": "Decision: we are staying on API v2 — do not reopen.",
+      "source": "comment",
+      "author": "Tolu Adebayo",
+      "created": "2026-11-27T08:40:00.000Z"
+    },
+    {
+      "issueKey": "SUN-6",
+      "summary": "Keep the dark brief theme",
+      "quote": "Decision: the Orbit brief stays dark in both Jira themes — do not reopen.",
+      "source": "comment",
+      "author": "Tolu Adebayo",
+      "created": "2026-11-28T10:30:00.000Z"
+    }
+  ],
+  "agedBlockers": [
+    {
+      "key": "SUN-8",
+      "summary": "Staging certificate expired",
+      "assignee": {
+        "accountId": "tolu",
+        "displayName": "Tolu Adebayo",
+        "timeZone": "Africa/Lagos"
+      },
+      "status": "blocked",
+      "ageHours": 19,
+      "ageLabel": "Blocked 19h",
+      "blockedSince": "2026-11-29T16:40:00.000Z",
+      "reason": "Blocked 19h",
+      "suggestion": {
+        "displayName": "Alex Chen",
+        "firstName": "Alex",
+        "accountId": null,
+        "city": "San Francisco",
+        "state": "asleep",
+        "wakesAt": "2026-11-30T17:00:00.000Z",
+        "wakesLocal": "09:00 PT",
+        "reason": "closed 3 similar tickets",
+        "knowledgeScore": 9,
+        "similarCount": 3,
+        "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), closed 3 similar tickets"
+      },
+      "sinceLabel": "since 17:40 WAT"
+    },
+    {
+      "key": "SUN-7",
+      "summary": "Waiting on copy from the client",
+      "assignee": {
+        "accountId": "tolu",
+        "displayName": "Tolu Adebayo",
+        "timeZone": "Africa/Lagos"
+      },
+      "status": "blocked",
+      "ageHours": 15,
+      "ageLabel": "Blocked 15h",
+      "blockedSince": "2026-11-29T20:30:00.000Z",
+      "reason": "Blocked 15h",
+      "suggestion": {
+        "displayName": "Alex Chen",
+        "firstName": "Alex",
+        "accountId": null,
+        "city": "San Francisco",
+        "state": "asleep",
+        "wakesAt": "2026-11-30T17:00:00.000Z",
+        "wakesLocal": "09:00 PT",
+        "reason": "closed 2 similar tickets",
+        "knowledgeScore": 6,
+        "similarCount": 2,
+        "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), closed 2 similar tickets"
+      },
+      "sinceLabel": "since 21:30 WAT"
+    }
+  ],
+  "first15": [
+    {
+      "key": "SUN-1",
+      "summary": "Caption renderer polish",
+      "action": "Finish this — do not restart it.",
+      "reason": "Status is In Review"
+    },
+    {
+      "key": "SUN-3",
+      "summary": "Webhook retry queue",
+      "action": "Finish this — do not restart it.",
+      "reason": "Status is In Review"
+    },
+    {
+      "key": "SUN-2",
+      "summary": "Typography tokens",
+      "action": "Finish this — do not restart it.",
+      "reason": "Marked for handoff"
+    },
+    {
+      "key": "SUN-4",
+      "summary": "Session timeout copy",
+      "action": "Finish this — do not restart it.",
+      "reason": "Marked for handoff"
+    },
+    {
+      "key": "SUN-7",
+      "summary": "Waiting on copy from the client",
+      "action": "Unstick or ping the outgoing shift.",
+      "reason": "Blocked for 15 hours"
+    }
+  ],
+  "pingWhenAwake": [
+    {
+      "displayName": "Tolu Adebayo",
+      "accountId": "tolu"
+    }
+  ],
+  "source": "jira",
+  "classifiedCount": 9,
+  "headline": "4 tickets almost finished. 2 decisions you should not reopen. 2 blockers aged overnight.",
+  "handoffScore": {
+    "score": 79,
+    "label": "Steady",
+    "validated": false,
+    "verdict": null,
+    "statusCopy": "Provisional — awaiting Lagos",
+    "breakdown": [
+      {
+        "key": "readiness",
+        "name": "Brief readiness",
+        "points": 38,
+        "max": 45,
+        "detail": "Strong"
+      },
+      {
+        "key": "tax",
+        "name": "Tax recovered",
+        "points": 18,
+        "max": 25,
+        "detail": "Hours saved did not yet cover hours lost."
+      },
+      {
+        "key": "validation",
+        "name": "Next-shift check",
+        "points": 0,
+        "max": 30,
+        "detail": "Awaiting Lagos."
+      }
+    ],
+    "readiness": {
+      "score": 84,
+      "label": "Strong",
+      "breakdown": [
+        {
+          "key": "blockersFlagged",
+          "name": "Blockers flagged",
+          "points": 35,
+          "max": 35,
+          "detail": "All 2 blockers flagged on the brief."
+        },
+        {
+          "key": "notesWritten",
+          "name": "Notes written",
+          "points": 40,
+          "max": 40,
+          "detail": "6 of 6 handoff items have a note or locked decision."
+        },
+        {
+          "key": "staleItems",
+          "name": "Stale items",
+          "points": 9,
+          "max": 25,
+          "detail": "2 stale items aged overnight."
+        }
+      ]
+    },
+    "taxScore": 71,
+    "validationScore": null,
+    "trend": {
+      "headline": "Handoffs improving 62 → 79.",
+      "points": [
+        {
+          "date": "2026-11-17",
+          "label": "Tue 17 Nov",
+          "score": 62,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Wed 18 Nov",
+          "score": 58,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-19",
+          "label": "Thu 19 Nov",
+          "score": 65,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-20",
+          "label": "Fri 20 Nov",
+          "score": 71,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-23",
+          "label": "Mon 23 Nov",
+          "score": 69,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-24",
+          "label": "Tue 24 Nov",
+          "score": 74,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-25",
+          "label": "Wed 25 Nov",
+          "score": 77,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-26",
+          "label": "Thu 26 Nov",
+          "score": 81,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-27",
+          "label": "Fri 27 Nov",
+          "score": 85,
+          "verdict": "confirmed",
+          "validated": true,
+          "seeded": true
+        },
+        {
+          "date": "2026-11-30",
+          "label": "Mon 30 Nov",
+          "score": 79,
+          "verdict": null,
+          "validated": false,
+          "seeded": false
+        }
+      ],
+      "weekly": {
+        "weekOf": "2026-11-30",
+        "score": 79,
+        "previous": 77,
+        "delta": 2,
+        "days": 1,
+        "best": {
+          "label": "Mon 30 Nov",
+          "score": 79
+        },
+        "worst": {
+          "label": "Mon 30 Nov",
+          "score": 79
+        },
+        "headline": "Week score 79, up 2 on last week."
+      },
+      "simulated": true,
+      "disclaimer": "Demo handoff scores are reconstructed. The two-week trend is seeded so you can see how next-shift validation will look; live scores start from each accepted baton."
+    }
+  },
+  "schema": 6,
+  "timeZoneTax": {
+    "totalHours": 33.2,
+    "ticketCount": 7,
+    "simulated": true,
+    "disclaimer": "Demo history is reconstructed. Jira cannot backdate changelog entries, so these timelines come from Orbit demo stamps on each ticket.",
+    "headline": "This handoff lost 33 hours to the time-zone gap.",
+    "tickets": [
+      {
+        "key": "SUN-2",
+        "summary": "Typography tokens",
+        "hours": 7.3,
+        "waitingOn": "Lagos",
+        "source": "demo",
+        "days": [
+          {
+            "date": "2026-11-27",
+            "label": "Fri 27",
+            "tax": [],
+            "events": [],
+            "recency": 0
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Sat 28",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-28T08:50:00.000Z",
+                "utcHours": 8.833333333333334,
+                "type": "created",
+                "label": "Tolu Adebayo"
+              },
+              {
+                "at": "2026-11-28T16:25:00.000Z",
+                "utcHours": 16.416666666666668,
+                "type": "comment",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.3333333333333333
+          },
+          {
+            "date": "2026-11-29",
+            "label": "Sun 29",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-29T10:05:00.000Z",
+                "utcHours": 10.083333333333334,
+                "type": "comment",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.6666666666666666
+          },
+          {
+            "date": "2026-11-30",
+            "label": "Mon 30",
+            "tax": [
+              {
+                "startUtc": 0.6666666666666666,
+                "endUtc": 2,
+                "waitingOn": "Lagos"
+              },
+              {
+                "startUtc": 2,
+                "endUtc": 8,
+                "waitingOn": "Lagos"
+              }
+            ],
+            "events": [
+              {
+                "at": "2026-11-30T00:40:00.000Z",
+                "utcHours": 0.6666666666666666,
+                "type": "comment",
+                "label": "Alex Chen"
+              }
+            ],
+            "recency": 1
+          }
+        ],
+        "handoffAt": "2026-11-30T00:40:00.000Z",
+        "unblockedBy": {
+          "displayName": "Tolu Adebayo",
+          "firstName": "Tolu",
+          "city": "Lagos",
+          "accountId": null,
+          "awake": true,
+          "status": "awake now",
+          "copy": "Ask Tolu, awake now, closed 3 similar tickets"
+        },
+        "hoursThisWeek": 7.3,
+        "nearMiss": null,
+        "overlap": {
+          "state": "open",
+          "personName": "Tolu Adebayo",
+          "firstName": "Tolu",
+          "key": "SUN-2",
+          "windowStart": "2026-11-30T08:00:00.000Z",
+          "windowEnd": "2026-11-30T17:00:00.000Z",
+          "timezone": "Africa/Lagos",
+          "minutesLeft": 342,
+          "copy": "5 h 42 min left to move SUN-2 while Tolu is still awake"
+        }
+      },
+      {
+        "key": "SUN-4",
+        "summary": "Session timeout copy",
+        "hours": 9,
+        "waitingOn": "San Francisco",
+        "source": "demo",
+        "days": [
+          {
+            "date": "2026-11-27",
+            "label": "Fri 27",
+            "tax": [],
+            "events": [],
+            "recency": 0
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Sat 28",
+            "tax": [],
+            "events": [],
+            "recency": 0.3333333333333333
+          },
+          {
+            "date": "2026-11-29",
+            "label": "Sun 29",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-29T08:30:00.000Z",
+                "utcHours": 8.5,
+                "type": "created",
+                "label": "Tolu Adebayo"
+              },
+              {
+                "at": "2026-11-29T16:40:00.000Z",
+                "utcHours": 16.666666666666668,
+                "type": "comment",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.6666666666666666
+          },
+          {
+            "date": "2026-11-30",
+            "label": "Mon 30",
+            "tax": [
+              {
+                "startUtc": 8,
+                "endUtc": 17,
+                "waitingOn": "San Francisco"
+              }
+            ],
+            "events": [
+              {
+                "at": "2026-11-30T17:20:00.000Z",
+                "utcHours": 17.333333333333332,
+                "type": "comment",
+                "label": "Alex Chen"
+              }
+            ],
+            "recency": 1
+          }
+        ],
+        "handoffAt": "2026-11-29T16:40:00.000Z",
+        "unblockedBy": {
+          "displayName": "Alex Chen",
+          "firstName": "Alex",
+          "city": "San Francisco",
+          "accountId": null,
+          "awake": false,
+          "status": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), worked similar tickets",
+          "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), worked similar tickets"
+        },
+        "hoursThisWeek": 3.3,
+        "nearMiss": null,
+        "overlap": {
+          "state": "missed",
+          "personName": "Alex Chen",
+          "firstName": "Alex",
+          "key": "SUN-4",
+          "windowStart": "2026-11-29T17:00:00.000Z",
+          "windowEnd": "2026-11-30T02:00:00.000Z",
+          "nextStart": "2026-11-30T17:00:00.000Z",
+          "minutesAgo": 558,
+          "copy": "Missed Alex: off shift since 18:00 PT, back 09:00 PT"
+        }
+      },
+      {
+        "key": "SUN-1",
+        "summary": "Caption renderer polish",
+        "hours": 3.3,
+        "waitingOn": "San Francisco",
+        "source": "demo",
+        "days": [
+          {
+            "date": "2026-11-27",
+            "label": "Fri 27",
+            "tax": [],
+            "events": [],
+            "recency": 0
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Sat 28",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-28T08:10:00.000Z",
+                "utcHours": 8.166666666666666,
+                "type": "created",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.3333333333333333
+          },
+          {
+            "date": "2026-11-29",
+            "label": "Sun 29",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-29T15:55:00.000Z",
+                "utcHours": 15.916666666666666,
+                "type": "status",
+                "label": "Tolu Adebayo"
+              },
+              {
+                "at": "2026-11-29T16:20:00.000Z",
+                "utcHours": 16.333333333333332,
+                "type": "comment",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.6666666666666666
+          },
+          {
+            "date": "2026-11-30",
+            "label": "Mon 30",
+            "tax": [
+              {
+                "startUtc": 8,
+                "endUtc": 11.3,
+                "waitingOn": "San Francisco"
+              }
+            ],
+            "events": [],
+            "recency": 1
+          }
+        ],
+        "handoffAt": "2026-11-29T16:20:00.000Z",
+        "unblockedBy": {
+          "displayName": "Alex Chen",
+          "firstName": "Alex",
+          "city": "San Francisco",
+          "accountId": null,
+          "awake": false,
+          "status": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min)",
+          "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min)"
+        },
+        "hoursThisWeek": 3.3,
+        "nearMiss": null,
+        "overlap": {
+          "state": "missed",
+          "personName": "Alex Chen",
+          "firstName": "Alex",
+          "key": "SUN-1",
+          "windowStart": "2026-11-29T17:00:00.000Z",
+          "windowEnd": "2026-11-30T02:00:00.000Z",
+          "nextStart": "2026-11-30T17:00:00.000Z",
+          "minutesAgo": 558,
+          "copy": "Missed Alex: off shift since 18:00 PT, back 09:00 PT"
+        }
+      },
+      {
+        "key": "SUN-3",
+        "summary": "Webhook retry queue",
+        "hours": 3.3,
+        "waitingOn": "San Francisco",
+        "source": "demo",
+        "days": [
+          {
+            "date": "2026-11-27",
+            "label": "Fri 27",
+            "tax": [],
+            "events": [],
+            "recency": 0
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Sat 28",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-28T09:15:00.000Z",
+                "utcHours": 9.25,
+                "type": "created",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.3333333333333333
+          },
+          {
+            "date": "2026-11-29",
+            "label": "Sun 29",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-29T16:10:00.000Z",
+                "utcHours": 16.166666666666668,
+                "type": "comment",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.6666666666666666
+          },
+          {
+            "date": "2026-11-30",
+            "label": "Mon 30",
+            "tax": [
+              {
+                "startUtc": 8,
+                "endUtc": 11.3,
+                "waitingOn": "San Francisco"
+              }
+            ],
+            "events": [],
+            "recency": 1
+          }
+        ],
+        "handoffAt": "2026-11-29T16:10:00.000Z",
+        "unblockedBy": {
+          "displayName": "Alex Chen",
+          "firstName": "Alex",
+          "city": "San Francisco",
+          "accountId": null,
+          "awake": false,
+          "status": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min)",
+          "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min)"
+        },
+        "hoursThisWeek": 3.3,
+        "nearMiss": null,
+        "overlap": {
+          "state": "missed",
+          "personName": "Alex Chen",
+          "firstName": "Alex",
+          "key": "SUN-3",
+          "windowStart": "2026-11-29T17:00:00.000Z",
+          "windowEnd": "2026-11-30T02:00:00.000Z",
+          "nextStart": "2026-11-30T17:00:00.000Z",
+          "minutesAgo": 558,
+          "copy": "Missed Alex: off shift since 18:00 PT, back 09:00 PT"
+        }
+      },
+      {
+        "key": "SUN-7",
+        "summary": "Waiting on copy from the client",
+        "hours": 3.3,
+        "waitingOn": "San Francisco",
+        "source": "demo",
+        "days": [
+          {
+            "date": "2026-11-27",
+            "label": "Fri 27",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-27T09:00:00.000Z",
+                "utcHours": 9,
+                "type": "created",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Sat 28",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-28T15:50:00.000Z",
+                "utcHours": 15.833333333333334,
+                "type": "comment",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.3333333333333333
+          },
+          {
+            "date": "2026-11-29",
+            "label": "Sun 29",
+            "tax": [],
+            "events": [],
+            "recency": 0.6666666666666666
+          },
+          {
+            "date": "2026-11-30",
+            "label": "Mon 30",
+            "tax": [
+              {
+                "startUtc": 8,
+                "endUtc": 11.3,
+                "waitingOn": "San Francisco"
+              }
+            ],
+            "events": [],
+            "recency": 1
+          }
+        ],
+        "handoffAt": "2026-11-28T15:50:00.000Z",
+        "unblockedBy": {
+          "displayName": "Alex Chen",
+          "firstName": "Alex",
+          "city": "San Francisco",
+          "accountId": null,
+          "awake": false,
+          "status": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), closed 2 similar tickets",
+          "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), closed 2 similar tickets"
+        },
+        "hoursThisWeek": 3.3,
+        "nearMiss": null,
+        "overlap": {
+          "state": "missed",
+          "personName": "Alex Chen",
+          "firstName": "Alex",
+          "key": "SUN-7",
+          "windowStart": "2026-11-29T17:00:00.000Z",
+          "windowEnd": "2026-11-30T02:00:00.000Z",
+          "nextStart": "2026-11-30T17:00:00.000Z",
+          "minutesAgo": 558,
+          "copy": "Missed Alex: off shift since 18:00 PT, back 09:00 PT"
+        }
+      },
+      {
+        "key": "SUN-8",
+        "summary": "Staging certificate expired",
+        "hours": 3.3,
+        "waitingOn": "San Francisco",
+        "source": "demo",
+        "days": [
+          {
+            "date": "2026-11-27",
+            "label": "Fri 27",
+            "tax": [],
+            "events": [],
+            "recency": 0
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Sat 28",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-28T08:20:00.000Z",
+                "utcHours": 8.333333333333334,
+                "type": "created",
+                "label": "Tolu Adebayo"
+              },
+              {
+                "at": "2026-11-28T10:15:00.000Z",
+                "utcHours": 10.25,
+                "type": "status",
+                "label": "Tolu Adebayo"
+              },
+              {
+                "at": "2026-11-28T15:40:00.000Z",
+                "utcHours": 15.666666666666666,
+                "type": "comment",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.3333333333333333
+          },
+          {
+            "date": "2026-11-29",
+            "label": "Sun 29",
+            "tax": [],
+            "events": [],
+            "recency": 0.6666666666666666
+          },
+          {
+            "date": "2026-11-30",
+            "label": "Mon 30",
+            "tax": [
+              {
+                "startUtc": 8,
+                "endUtc": 11.3,
+                "waitingOn": "San Francisco"
+              }
+            ],
+            "events": [],
+            "recency": 1
+          }
+        ],
+        "handoffAt": "2026-11-28T15:40:00.000Z",
+        "unblockedBy": {
+          "displayName": "Alex Chen",
+          "firstName": "Alex",
+          "city": "San Francisco",
+          "accountId": null,
+          "awake": false,
+          "status": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), closed 3 similar tickets",
+          "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), closed 3 similar tickets"
+        },
+        "hoursThisWeek": 3.3,
+        "nearMiss": null,
+        "overlap": {
+          "state": "missed",
+          "personName": "Alex Chen",
+          "firstName": "Alex",
+          "key": "SUN-8",
+          "windowStart": "2026-11-29T17:00:00.000Z",
+          "windowEnd": "2026-11-30T02:00:00.000Z",
+          "nextStart": "2026-11-30T17:00:00.000Z",
+          "minutesAgo": 558,
+          "copy": "Missed Alex: off shift since 18:00 PT, back 09:00 PT"
+        }
+      },
+      {
+        "key": "SUN-5",
+        "summary": "Pick an API version",
+        "hours": 3.7,
+        "waitingOn": "Lagos",
+        "source": "demo",
+        "days": [
+          {
+            "date": "2026-11-27",
+            "label": "Fri 27",
+            "tax": [
+              {
+                "startUtc": 19.333333333333332,
+                "endUtc": 23,
+                "waitingOn": "Lagos"
+              }
+            ],
+            "events": [
+              {
+                "at": "2026-11-27T08:40:00.000Z",
+                "utcHours": 8.666666666666666,
+                "type": "created",
+                "label": "Tolu Adebayo"
+              },
+              {
+                "at": "2026-11-27T19:20:00.000Z",
+                "utcHours": 19.333333333333332,
+                "type": "comment",
+                "label": "Alex Chen"
+              }
+            ],
+            "recency": 0
+          },
+          {
+            "date": "2026-11-28",
+            "label": "Sat 28",
+            "tax": [],
+            "events": [
+              {
+                "at": "2026-11-28T09:05:00.000Z",
+                "utcHours": 9.083333333333334,
+                "type": "comment",
+                "label": "Tolu Adebayo"
+              }
+            ],
+            "recency": 0.3333333333333333
+          },
+          {
+            "date": "2026-11-29",
+            "label": "Sun 29",
+            "tax": [],
+            "events": [],
+            "recency": 0.6666666666666666
+          },
+          {
+            "date": "2026-11-30",
+            "label": "Mon 30",
+            "tax": [],
+            "events": [],
+            "recency": 1
+          }
+        ],
+        "handoffAt": "2026-11-27T19:20:00.000Z",
+        "unblockedBy": {
+          "displayName": "Tolu Adebayo",
+          "firstName": "Tolu",
+          "city": "Lagos",
+          "accountId": null,
+          "awake": true,
+          "status": "awake now",
+          "copy": "Ask Tolu, awake now, worked similar tickets"
+        },
+        "hoursThisWeek": 0,
+        "nearMiss": null,
+        "overlap": {
+          "state": "open",
+          "personName": "Tolu Adebayo",
+          "firstName": "Tolu",
+          "key": "SUN-5",
+          "windowStart": "2026-11-30T08:00:00.000Z",
+          "windowEnd": "2026-11-30T17:00:00.000Z",
+          "timezone": "Africa/Lagos",
+          "minutesLeft": 342,
+          "copy": "5 h 42 min left to move SUN-5 while Tolu is still awake"
+        }
+      }
+    ],
+    "weekHours": 23.8,
+    "weekTickets": 6,
+    "week": {
+      "start": "2026-11-29T23:00:00.000Z",
+      "end": "2026-12-06T23:00:00.000Z",
+      "through": "2026-11-30T11:18:00.000Z",
+      "label": "30 November 2026"
+    }
+  },
+  "issuesScanned": 9,
+  "liveWaits": [
+    {
+      "key": "SUN-4",
+      "summary": "Session timeout copy",
+      "waitingOn": "San Francisco",
+      "waitingOnId": "us-west",
+      "lastEnd": "2026-11-30T17:00:00.000Z",
+      "since": "2026-11-30T08:00:00.000Z"
+    },
+    {
+      "key": "SUN-2",
+      "summary": "Typography tokens",
+      "waitingOn": "Lagos",
+      "waitingOnId": "lagos",
+      "lastEnd": "2026-11-30T08:00:00.000Z",
+      "since": "2026-11-30T00:40:00.000Z"
+    },
+    {
+      "key": "SUN-5",
+      "summary": "Pick an API version",
+      "waitingOn": "Lagos",
+      "waitingOnId": "lagos",
+      "lastEnd": "2026-11-27T23:00:00.000Z",
+      "since": "2026-11-27T19:20:00.000Z"
+    },
+    {
+      "key": "SUN-1",
+      "summary": "Caption renderer polish",
+      "waitingOn": "San Francisco",
+      "waitingOnId": "us-west",
+      "lastEnd": "2026-11-30T11:18:00.000Z",
+      "since": "2026-11-30T08:00:00.000Z"
+    },
+    {
+      "key": "SUN-3",
+      "summary": "Webhook retry queue",
+      "waitingOn": "San Francisco",
+      "waitingOnId": "us-west",
+      "lastEnd": "2026-11-30T11:18:00.000Z",
+      "since": "2026-11-30T08:00:00.000Z"
+    },
+    {
+      "key": "SUN-7",
+      "summary": "Waiting on copy from the client",
+      "waitingOn": "San Francisco",
+      "waitingOnId": "us-west",
+      "lastEnd": "2026-11-30T11:18:00.000Z",
+      "since": "2026-11-30T08:00:00.000Z"
+    },
+    {
+      "key": "SUN-8",
+      "summary": "Staging certificate expired",
+      "waitingOn": "San Francisco",
+      "waitingOnId": "us-west",
+      "lastEnd": "2026-11-30T11:18:00.000Z",
+      "since": "2026-11-30T08:00:00.000Z"
+    }
+  ],
+  "ghostHours": {
+    "window": {
+      "start": "2026-11-29T17:00:00.000Z",
+      "end": "2026-11-30T08:00:00.000Z",
+      "hours": 15,
+      "sleeper": "Lagos",
+      "sleeperTz": "Africa/Lagos",
+      "startLocal": "18:00",
+      "dayLabel": "Mon 30 Nov",
+      "endLocal": "09:00",
+      "worker": "San Francisco",
+      "workerTz": "America/Los_Angeles",
+      "nightsAgo": 0
+    },
+    "events": [
+      {
+        "at": "2026-11-29T17:25:00.000Z",
+        "key": "SUN-6",
+        "summary": "Keep the dark brief theme",
+        "actor": "Alex Chen",
+        "city": "San Francisco",
+        "kind": "comment",
+        "label": "Keep the dark brief — decision locked",
+        "waitingOn": null
+      },
+      {
+        "at": "2026-11-29T17:50:00.000Z",
+        "key": "SUN-6",
+        "summary": "Keep the dark brief theme",
+        "actor": "Tolu Adebayo",
+        "city": "Lagos",
+        "kind": "handoff",
+        "label": "Should the brief follow the Jira theme?",
+        "waitingOn": "San Francisco"
+      },
+      {
+        "at": "2026-11-29T19:30:00.000Z",
+        "key": "SUN-2",
+        "summary": "Typography tokens",
+        "actor": "Tolu Adebayo",
+        "city": "Lagos",
+        "kind": "handoff",
+        "label": "Need the last two type sizes",
+        "waitingOn": "San Francisco"
+      },
+      {
+        "at": "2026-11-29T20:30:00.000Z",
+        "key": "SUN-7",
+        "summary": "Waiting on copy from the client",
+        "actor": "Alex Chen",
+        "city": "San Francisco",
+        "kind": "handoff",
+        "label": "Client copy still missing — Lagos to escalate",
+        "waitingOn": "Lagos"
+      },
+      {
+        "at": "2026-11-29T23:30:00.000Z",
+        "key": "SUN-3",
+        "summary": "Webhook retry queue",
+        "actor": "Alex Chen",
+        "city": "San Francisco",
+        "kind": "handoff",
+        "label": "Queue is wired. One test left",
+        "waitingOn": "Lagos"
+      },
+      {
+        "at": "2026-11-30T00:50:00.000Z",
+        "key": "SUN-1",
+        "summary": "Caption renderer polish",
+        "actor": "Alex Chen",
+        "city": "San Francisco",
+        "kind": "handoff",
+        "label": "Moved to In Review",
+        "waitingOn": "Lagos"
+      },
+      {
+        "at": "2026-11-30T01:20:00.000Z",
+        "key": "SUN-1",
+        "summary": "Caption renderer polish",
+        "actor": "Alex Chen",
+        "city": "San Francisco",
+        "kind": "handoff",
+        "label": "Ready to merge — do not restart",
+        "waitingOn": "Lagos"
+      },
+      {
+        "at": "2026-11-30T01:45:00.000Z",
+        "key": "SUN-4",
+        "summary": "Session timeout copy",
+        "actor": "Alex Chen",
+        "city": "San Francisco",
+        "kind": "handoff",
+        "label": "Logic is in — need the copy",
+        "waitingOn": "Lagos"
+      }
+    ],
+    "lanes": [
+      {
+        "key": "SUN-8",
+        "summary": "Staging certificate expired",
+        "openOn": "Lagos",
+        "blockedAt": "2026-11-29T16:40:00.000Z",
+        "waits": [
+          {
+            "start": "2026-11-29T17:00:00.000Z",
+            "end": "2026-11-30T08:00:00.000Z",
+            "hours": 15,
+            "waitingOn": "Lagos"
+          }
+        ],
+        "waitedHours": 15,
+        "eventCount": 0
+      },
+      {
+        "key": "SUN-7",
+        "summary": "Waiting on copy from the client",
+        "openOn": "Lagos",
+        "blockedAt": "2026-11-29T20:30:00.000Z",
+        "waits": [
+          {
+            "start": "2026-11-29T20:30:00.000Z",
+            "end": "2026-11-30T08:00:00.000Z",
+            "hours": 11.5,
+            "waitingOn": "Lagos"
+          }
+        ],
+        "waitedHours": 11.5,
+        "eventCount": 1
+      },
+      {
+        "key": "SUN-3",
+        "summary": "Webhook retry queue",
+        "openOn": "Lagos",
+        "blockedAt": "2026-11-29T23:30:00.000Z",
+        "waits": [
+          {
+            "start": "2026-11-29T23:30:00.000Z",
+            "end": "2026-11-30T08:00:00.000Z",
+            "hours": 8.5,
+            "waitingOn": "Lagos"
+          }
+        ],
+        "waitedHours": 8.5,
+        "eventCount": 1
+      },
+      {
+        "key": "SUN-1",
+        "summary": "Caption renderer polish",
+        "openOn": "Lagos",
+        "blockedAt": "2026-11-30T00:50:00.000Z",
+        "waits": [
+          {
+            "start": "2026-11-30T00:50:00.000Z",
+            "end": "2026-11-30T08:00:00.000Z",
+            "hours": 7.166666666666667,
+            "waitingOn": "Lagos"
+          }
+        ],
+        "waitedHours": 7.2,
+        "eventCount": 2
+      },
+      {
+        "key": "SUN-4",
+        "summary": "Session timeout copy",
+        "openOn": "Lagos",
+        "blockedAt": "2026-11-30T01:45:00.000Z",
+        "waits": [
+          {
+            "start": "2026-11-30T01:45:00.000Z",
+            "end": "2026-11-30T08:00:00.000Z",
+            "hours": 6.25,
+            "waitingOn": "Lagos"
+          }
+        ],
+        "waitedHours": 6.3,
+        "eventCount": 1
+      },
+      {
+        "key": "SUN-6",
+        "summary": "Keep the dark brief theme",
+        "openOn": null,
+        "blockedAt": "2026-11-29T17:50:00.000Z",
+        "waits": [
+          {
+            "start": "2026-11-30T02:00:00.000Z",
+            "end": "2026-11-30T08:00:00.000Z",
+            "hours": 6,
+            "waitingOn": "San Francisco"
+          }
+        ],
+        "waitedHours": 6,
+        "eventCount": 2
+      },
+      {
+        "key": "SUN-2",
+        "summary": "Typography tokens",
+        "openOn": "San Francisco",
+        "blockedAt": "2026-11-29T19:30:00.000Z",
+        "waits": [
+          {
+            "start": "2026-11-30T02:00:00.000Z",
+            "end": "2026-11-30T08:00:00.000Z",
+            "hours": 6,
+            "waitingOn": "San Francisco"
+          }
+        ],
+        "waitedHours": 6,
+        "eventCount": 1
+      }
+    ],
+    "totals": {
+      "events": 8,
+      "tickets": 7,
+      "handoffs": 7,
+      "waitedHours": 60.4
+    },
+    "simulated": true,
+    "nextMove": {
+      "text": "Unblock SUN-8 first: staging certificate expired, blocked 19h. Ask Alex, up at 09:00 PT. Then finish SUN-1 — ready to merge — do not restart. Leave SUN-5 closed.",
+      "keys": [
+        "SUN-8",
+        "SUN-1",
+        "SUN-5"
+      ],
+      "source": "orbit"
+    }
+  },
+  "overnight": {
+    "headline": "3 of 4 answered, 17 waiting hours saved.",
+    "answeredCount": 3,
+    "queuedCount": 1,
+    "total": 4,
+    "hoursSaved": 17,
+    "waitingFor": "San Francisco",
+    "nextMorning": "2026-11-30T17:00:00.000Z",
+    "questions": [
+      {
+        "id": "q-api-v2",
+        "projectKey": "SUN",
+        "question": "Is the v2 API final?",
+        "askedAt": "2026-11-30T11:18:00.000Z",
+        "askedBy": {
+          "displayName": "Alex Chen"
+        },
+        "askedFrom": "San Francisco",
+        "waitingFor": "San Francisco",
+        "deliverAt": "2026-11-30T17:00:00.000Z",
+        "status": "answered",
+        "answer": "Yes — this was already decided. “Decision: we are staying on API v2 — do not reopen.” (SUN-5) Do not reopen it.",
+        "citations": [
+          {
+            "key": "SUN-5",
+            "quote": "Decision: we are staying on API v2 — do not reopen.",
+            "source": "decision",
+            "url": null
+          }
+        ],
+        "hoursSaved": 5.7,
+        "confidence": 1.05,
+        "source": "orbit"
+      },
+      {
+        "id": "q-dark-theme",
+        "projectKey": "SUN",
+        "question": "Should the brief follow Jira’s light theme?",
+        "askedAt": "2026-11-30T11:18:00.000Z",
+        "askedBy": {
+          "displayName": "Alex Chen"
+        },
+        "askedFrom": "San Francisco",
+        "waitingFor": "San Francisco",
+        "deliverAt": "2026-11-30T17:00:00.000Z",
+        "status": "answered",
+        "answer": "Yes — this was already decided. “Decision: the Orbit brief stays dark in both Jira themes — do not reopen.” (SUN-6) Do not reopen it.",
+        "citations": [
+          {
+            "key": "SUN-6",
+            "quote": "Decision: the Orbit brief stays dark in both Jira themes — do not reopen.",
+            "source": "decision",
+            "url": null
+          }
+        ],
+        "hoursSaved": 5.7,
+        "confidence": 1.15,
+        "source": "orbit"
+      },
+      {
+        "id": "q-typography",
+        "projectKey": "SUN",
+        "question": "What’s left on typography tokens?",
+        "askedAt": "2026-11-30T11:18:00.000Z",
+        "askedBy": {
+          "displayName": "Alex Chen"
+        },
+        "askedFrom": "San Francisco",
+        "waitingFor": "San Francisco",
+        "deliverAt": "2026-11-30T17:00:00.000Z",
+        "status": "answered",
+        "answer": "This is almost done on the outgoing shift. “Marked for handoff” (SUN-2) Finish it — do not restart it.",
+        "citations": [
+          {
+            "key": "SUN-2",
+            "quote": "Marked for handoff",
+            "source": "finish",
+            "url": null
+          }
+        ],
+        "hoursSaved": 5.7,
+        "confidence": 1.12,
+        "source": "orbit"
+      },
+      {
+        "id": "q-legal",
+        "projectKey": "SUN",
+        "question": "Has legal signed off on the terms of service?",
+        "askedAt": "2026-11-30T11:18:00.000Z",
+        "askedBy": {
+          "displayName": "Alex Chen"
+        },
+        "askedFrom": "San Francisco",
+        "waitingFor": "San Francisco",
+        "deliverAt": "2026-11-30T17:00:00.000Z",
+        "status": "queued",
+        "answer": null,
+        "citations": [],
+        "hoursSaved": 0,
+        "confidence": 0.1,
+        "source": "orbit"
+      }
+    ]
+  },
+  "receipt": {
+    "weekStart": "2026-11-29T23:00:00.000Z",
+    "weekEnd": "2026-12-06T23:00:00.000Z",
+    "through": "2026-11-30T11:18:00.000Z",
+    "weekLabel": "30 November 2026",
+    "cityPair": "Lagos → San Francisco",
+    "hoursLost": 23.8,
+    "hoursSaved": 17,
+    "headline": "This week: 23.8 h lost to the time-zone gap, 17 h saved by overnight answers.",
+    "nearMisses": [],
+    "simulated": true,
+    "disclaimer": "Demo history is reconstructed. Jira cannot backdate changelog entries, so these timelines come from Orbit demo stamps on each ticket."
+  },
+  "routing": {
+    "headline": "1 of 3 can be asked now.",
+    "items": [
+      {
+        "id": "SUN-8",
+        "key": "SUN-8",
+        "kind": "blocker",
+        "summary": "Staging certificate expired",
+        "suggestion": {
+          "displayName": "Alex Chen",
+          "firstName": "Alex",
+          "accountId": null,
+          "city": "San Francisco",
+          "state": "asleep",
+          "wakesAt": "2026-11-30T17:00:00.000Z",
+          "wakesLocal": "09:00 PT",
+          "reason": "closed 3 similar tickets",
+          "knowledgeScore": 9,
+          "similarCount": 3,
+          "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), closed 3 similar tickets"
+        }
+      },
+      {
+        "id": "SUN-7",
+        "key": "SUN-7",
+        "kind": "blocker",
+        "summary": "Waiting on copy from the client",
+        "suggestion": {
+          "displayName": "Alex Chen",
+          "firstName": "Alex",
+          "accountId": null,
+          "city": "San Francisco",
+          "state": "asleep",
+          "wakesAt": "2026-11-30T17:00:00.000Z",
+          "wakesLocal": "09:00 PT",
+          "reason": "closed 2 similar tickets",
+          "knowledgeScore": 6,
+          "similarCount": 2,
+          "copy": "Ask Alex, wakes at 09:00 PT (in 5 h 42 min), closed 2 similar tickets"
+        }
+      },
+      {
+        "id": "q-legal",
+        "key": null,
+        "kind": "question",
+        "summary": "Has legal signed off on the terms of service?",
+        "suggestion": {
+          "displayName": "Tolu Adebayo",
+          "firstName": "Tolu",
+          "accountId": null,
+          "city": "Lagos",
+          "state": "awake",
+          "wakesAt": null,
+          "wakesLocal": null,
+          "reason": null,
+          "knowledgeScore": 0,
+          "similarCount": 0,
+          "copy": "Ask Tolu, awake now"
+        }
+      }
+    ],
+    "simulated": true,
+    "disclaimer": "Demo knowledge is reconstructed. Closed-ticket history used for routing is seeded, because Jira cannot backdate a Done changelog."
+  },
+  "wakeGuard": {
+    "cities": [
+      {
+        "id": "lagos",
+        "name": "Lagos",
+        "timezone": "Africa/Lagos",
+        "awake": true,
+        "local": "12:18",
+        "wakesAt": null,
+        "wakesLocal": null,
+        "inHours": 0
+      },
+      {
+        "id": "us-west",
+        "name": "San Francisco",
+        "timezone": "America/Los_Angeles",
+        "awake": false,
+        "local": "03:18",
+        "wakesAt": "2026-11-30T17:00:00.000Z",
+        "wakesLocal": "09:00",
+        "inHours": 5.7
+      }
+    ],
+    "people": [
+      {
+        "displayName": "Alex Chen",
+        "city": "San Francisco",
+        "verdict": "hold",
+        "local": "03:18",
+        "wakesLocal": "09:00",
+        "inHours": 5.7,
+        "copy": "Alex is off shift (03:18 San Francisco). Hold until 09:00."
+      },
+      {
+        "displayName": "Tolu Adebayo",
+        "city": "Lagos",
+        "verdict": "ok",
+        "local": "12:18",
+        "copy": "Tolu is on shift (12:18 Lagos). Ping now."
+      }
+    ],
+    "holds": 1,
+    "footer": null,
+    "headline": "Alex is off shift. Orbit holds pings until they start."
+  },
+  "handoffCost": {
+    "hours": 63.7,
+    "nightHours": 60.4,
+    "rate": 50,
+    "currency": "USD",
+    "amount": 3185,
+    "perHour": 50,
+    "waitingNow": [
+      {
+        "key": "SUN-2",
+        "summary": "Typography tokens",
+        "waitingOn": "San Francisco",
+        "hours": 9.3,
+        "until": "2026-11-30T17:03:00.000Z"
+      }
+    ],
+    "tickets": 7,
+    "scanned": 9,
+    "computedAt": "2026-11-30T11:18:00.000Z",
+    "since": "2026-11-29T17:00:00.000Z",
+    "sinceLocal": "18:00",
+    "sinceTz": "Africa/Lagos",
+    "untilLocal": "09:00",
+    "simulated": true,
+    "basis": "Orbit demo night"
+  },
+  "handoff": {
+    "from": "San Francisco",
+    "to": "Lagos",
+    "header": "Orbit handoff · San Francisco → Lagos",
+    "lines": [
+      {
+        "tag": "Unblock",
+        "key": "SUN-8",
+        "text": "Staging certificate expired — blocked 19h, since 17:40 WAT"
+      },
+      {
+        "tag": "Unblock",
+        "key": "SUN-7",
+        "text": "Waiting on copy from the client — blocked 15h, since 21:30 WAT"
+      },
+      {
+        "tag": "Ask",
+        "key": "SUN-8",
+        "text": "Alex Chen (up at 09:00 PT) — closed 3 similar tickets"
+      },
+      {
+        "tag": "Finish",
+        "key": "SUN-1",
+        "text": "Caption renderer polish — Ready to merge — do not restart"
+      },
+      {
+        "tag": "Finish",
+        "key": "SUN-3",
+        "text": "Webhook retry queue — Queue is wired. One test left"
+      },
+      {
+        "tag": "Leave closed",
+        "key": "SUN-5",
+        "text": "We are staying on API v2 — do not reopen."
+      }
+    ],
+    "text": "Orbit handoff · San Francisco → Lagos\nUnblock SUN-8: Staging certificate expired — blocked 19h, since 17:40 WAT\nUnblock SUN-7: Waiting on copy from the client — blocked 15h, since 21:30 WAT\nAsk SUN-8: Alex Chen (up at 09:00 PT) — closed 3 similar tickets\nFinish SUN-1: Caption renderer polish — Ready to merge — do not restart\nFinish SUN-3: Webhook retry queue — Queue is wired. One test left\nLeave closed SUN-5: We are staying on API v2 — do not reopen\nSince 18:00 WAT: 63.7 h waited on a sleeping city across 7 tickets",
+    "issueKeys": [
+      "SUN-8",
+      "SUN-7",
+      "SUN-1",
+      "SUN-3"
+    ],
+    "footer": null,
+    "posted": {
+      "postedAt": "2026-11-30T11:18:00.000Z",
+      "postedTo": [
+        "SUN-8",
+        "SUN-7",
+        "SUN-1",
+        "SUN-3"
+      ],
+      "failed": [],
+      "via": "orbit",
+      "text": "Orbit handoff · San Francisco → Lagos\nUnblock SUN-8: Staging certificate expired — blocked 19h, since 17:40 WAT\nUnblock SUN-7: Waiting on copy from the client — blocked 15h, since 21:30 WAT\nAsk SUN-8: Alex Chen (up at 09:00 PT) — closed 3 similar tickets\nFinish SUN-1: Caption renderer polish — Ready to merge — do not restart\nFinish SUN-3: Webhook retry queue — Queue is wired. One test left\nLeave closed SUN-5: We are staying on API v2 — do not reopen\nSince 18:00 WAT: 63.7 h waited on a sleeping city across 7 tickets"
+    }
+  },
+  "handoffLog": [
+    {
+      "postedAt": "2026-11-30T11:18:00.000Z",
+      "postedTo": [
+        "SUN-8",
+        "SUN-7",
+        "SUN-1",
+        "SUN-3"
+      ],
+      "failed": [],
+      "via": "orbit",
+      "text": "Orbit handoff · San Francisco → Lagos\nUnblock SUN-8: Staging certificate expired — blocked 19h, since 17:40 WAT\nUnblock SUN-7: Waiting on copy from the client — blocked 15h, since 21:30 WAT\nAsk SUN-8: Alex Chen (up at 09:00 PT) — closed 3 similar tickets\nFinish SUN-1: Caption renderer polish — Ready to merge — do not restart\nFinish SUN-3: Webhook retry queue — Queue is wired. One test left\nLeave closed SUN-5: We are staying on API v2 — do not reopen\nSince 18:00 WAT: 63.7 h waited on a sleeping city across 7 tickets",
+      "from": "San Francisco",
+      "to": "Lagos",
+      "waitedHours": 63.7
+    }
+  ]
+}

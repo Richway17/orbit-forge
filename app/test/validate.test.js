@@ -33,7 +33,7 @@ describe('project and issue keys', () => {
   it('quotes a validated project key in JQL so it cannot change the query', () => {
     assert.equal(
       projectSearchJql('sun'),
-      'project = "SUN" AND updated >= -3d ORDER BY updated DESC'
+      'project = "SUN" AND (updated >= -3d OR labels = "relay-demo") ORDER BY updated DESC'
     );
     assert.throws(() => projectSearchJql('SUN OR project = ENG'), /valid Jira project key/);
   });

@@ -77,7 +77,7 @@ describe('getOrCompileBrief rebuilds stale cached briefs', () => {
       doNotReopen: [],
       agedBlockers: [],
       first15: [],
-      headline: 'Quiet handoff — nothing almost done, locked, or aging overnight.',
+      headline: 'Quiet handoff. Nothing is nearly done, locked, or aging overnight.',
     };
     const store = { 'brief:SUN': stale };
     const kvs = {
@@ -238,6 +238,7 @@ describe('BRIEF_SCHEMA forces a recompile', () => {
     const cached = {
       projectKey: 'SUN',
       schema: BRIEF_SCHEMA,
+      generatedAt: '2026-11-20T21:55:00.000Z',
       outgoingShift: { id: 'lagos', name: 'Lagos', endedAt: '2026-11-20T18:00:00.000Z', endedLocal: '18:00' },
       incomingShift: { id: 'us-west', name: 'San Francisco', startsAt: '2026-11-20T17:00:00.000Z', startsLocal: '09:00' },
       finishThese: [],

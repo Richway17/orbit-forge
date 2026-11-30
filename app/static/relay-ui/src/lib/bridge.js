@@ -1,6 +1,19 @@
-import { invoke, router, view } from '@forge/bridge';
+import { invoke, router, view, rovo } from '@forge/bridge';
 
 export { invoke, router, view };
+
+export const ORBIT_AGENT = { type: 'forge', agentName: 'Orbit', agentKey: 'orbit-agent' };
+
+/** Open Orbit in the Rovo sidebar with a prompt. Returns false when Rovo is off. */
+export async function askRovo(prompt) {
+  try {
+    if (rovo && rovo.isEnabled && !(await rovo.isEnabled())) return false;
+    await rovo.open({ ...ORBIT_AGENT, prompt });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function openIssue(key) {
   if (!key) return;

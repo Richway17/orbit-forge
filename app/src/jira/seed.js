@@ -382,6 +382,10 @@ function withBlockedSince(comment, now = new Date()) {
 }
 
 
+function ymdLagos(now) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+
 async function ensureDemoTaxHistories(requestJira, route, issues, now = new Date()) {
   const histories = {};
   const jobs = [];
@@ -390,7 +394,8 @@ async function ensureDemoTaxHistories(requestJira, route, issues, now = new Date
     const slug = issue.slug || slugFromLabels(issue.labels);
     if (!slug) continue;
     const existing = issue.taxHistory || historyFromSearchIssue(issue);
-    if (existing && existing.source === 'demo' && Array.isArray(existing.events) && existing.events.length) {
+    // Restamp once per Lagos day so a demo opened next week still reads as last night, not as a week of growing tax.
+    if (existing && existing.source === 'demo' && Array.isArray(existing.events) && existing.events.length && existing.generatedFor === ymdLagos(now)) {
       histories[issue.key] = existing;
       continue;
     }
@@ -505,6 +510,7 @@ async function seedHandoffDemo(requestJira, route, { projectKey, accountId }) {
 }
 
 module.exports = {
+  withBlockedSince,
   DEMO_ISSUES,
   DEMO_LABEL,
   seedHandoffDemo,

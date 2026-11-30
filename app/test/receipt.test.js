@@ -63,9 +63,10 @@ describe('computeWeeklyReceipt', () => {
 
     assert.equal(receipt.weekLabel, '16–20 November 2026');
     assert.equal(receipt.cityPair, 'Lagos → San Francisco');
-    assert.equal(receipt.hoursLost, 158);
+    assert.equal(receipt.hoursLost, 157.6);
+    assert.equal(receipt.hoursLost, tax.weekHours);
     assert.equal(receipt.hoursSaved, 174);
-    assert.match(receipt.headline, /158 hours lost to the time-zone gap, 174 hours saved overnight/);
+    assert.match(receipt.headline, /157.6 h lost to the time-zone gap, 174 h saved by overnight answers/);
     assert.equal(receipt.simulated, true);
     assert.match(receipt.disclaimer, /Demo history is reconstructed/);
 

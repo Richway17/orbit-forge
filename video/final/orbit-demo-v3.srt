@@ -1,0 +1,76 @@
+1
+00:00:00,600 --> 00:00:06,683
+Every distributed team pays a hidden tax: work that waits all night for someone who's asleep.
+
+2
+00:00:07,433 --> 00:00:15,486
+Orbit measures it. Since 6 p.m. in Lagos, tickets have waited 63.7 hours on a sleeping city.
+
+3
+00:00:16,236 --> 00:00:21,984
+Ghost Hours replays the night: every handoff, and every hour a ticket sat waiting.
+
+4
+00:00:22,734 --> 00:00:29,058
+By nine, the first move is ready: unblock SUN-8, then ask Alex when he's back.
+
+5
+00:00:29,808 --> 00:00:34,427
+You can ask Rovo, too. The Orbit agent reads the same night.
+
+6
+00:00:34,678 --> 00:00:41,649
+Before it writes anything, it asks. Here, it proposes the next move, and waits for you to confirm.
+
+7
+00:00:41,900 --> 00:00:48,152
+Then it explains what happened, in both cities' times: 8 events across 7 tickets.
+
+8
+00:00:48,402 --> 00:00:54,534
+And it won't wake anyone. Alex is off shift until 09:00 PT, so the ping waits.
+
+9
+00:00:55,284 --> 00:01:04,584
+If you only have ten seconds, start here: what's stuck and since when, who can help, what's nearly done, and what to leave closed.
+
+10
+00:01:05,334 --> 00:01:09,450
+The handoff note is written for you, most urgent first.
+
+11
+00:01:09,700 --> 00:01:16,888
+Orbit holds Alex's ping until nine, and posts the note to all four tickets. The log keeps a copy.
+
+12
+00:01:17,638 --> 00:01:24,585
+The measure is deliberately plain: weekday hours a ticket waited while the city it needed was off shift.
+
+13
+00:01:24,835 --> 00:01:33,103
+60.4 of those hours were overnight. The rest are still running. Dollars are only a translation, at a rate you set.
+
+14
+00:01:33,853 --> 00:01:43,682
+Over the week, the same rule gives 23.8 hours lost across 6 tickets, and 17 hours saved by questions answered overnight.
+
+15
+00:01:44,432 --> 00:01:54,644
+Orbit also knows who to ask. Alex closed 3 similar tickets, so the SUN-8 question waits for him. The legal question goes to Tolu, who's awake now.
+
+16
+00:01:54,894 --> 00:02:02,394
+Questions already settled on the tickets don't wait at all. 3 of 4 were answered overnight, each quoting its source.
+
+17
+00:02:03,144 --> 00:02:07,620
+The handoff score stays provisional until Lagos accepts the baton.
+
+18
+00:02:07,870 --> 00:02:11,410
+79 this week, up 2 on last week.
+
+19
+00:02:12,160 --> 00:02:18,508
+Orbit measures the time-zone tax, replays the night, and hands the next city its first move.
+

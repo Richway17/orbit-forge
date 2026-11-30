@@ -1,7 +1,7 @@
 'use strict';
 
 const { zonedParts, HOUR_MS, DEFAULT_SHIFTS } = require('../brief/shifts');
-const { atLocal, formatHours, roundHours } = require('./compute');
+const { atLocal, roundHours } = require('./compute');
 const { computeOverlap, findNearMiss } = require('./overlap');
 
 const MONTHS = [
@@ -35,7 +35,9 @@ function weekRange(now = new Date(), timeZone = 'Africa/Lagos') {
   const startParts = zonedParts(start, timeZone);
   const endParts = zonedParts(through, timeZone);
   let label;
-  if (startParts.month === endParts.month && startParts.year === endParts.year) {
+  if (startParts.day === endParts.day && startParts.month === endParts.month && startParts.year === endParts.year) {
+    label = `${Number(endParts.day)} ${MONTHS[endParts.month - 1]} ${endParts.year}`;
+  } else if (startParts.month === endParts.month && startParts.year === endParts.year) {
     label = `${Number(startParts.day)}–${Number(endParts.day)} ${MONTHS[endParts.month - 1]} ${endParts.year}`;
   } else if (startParts.year === endParts.year) {
     label = `${Number(startParts.day)} ${MONTHS[startParts.month - 1]} – ${Number(endParts.day)} ${MONTHS[endParts.month - 1]} ${endParts.year}`;
@@ -76,14 +78,20 @@ function enrichTax(tax, { shifts = DEFAULT_SHIFTS, now = new Date(), timeZone = 
     const row = {
       ...ticket,
       hoursThisWeek,
-      nearMiss: ticket.events || ticket.handoffAt ? findNearMiss({ ...ticket }, { shifts, now: instant }) : ticket.nearMiss || null,
+      nearMiss: sameNightOnly(ticket.events || ticket.handoffAt ? findNearMiss({ ...ticket }, { shifts, now: instant }) : ticket.nearMiss || null),
       overlap: computeOverlap({ ...ticket }, { shifts, now: instant }),
     };
     return presentTicket(row);
   });
+  tickets.sort((a, b) => (b.hoursThisWeek || 0) - (a.hoursThisWeek || 0));
+  // One weekly total for the receipt and the tax card: the sum of the rounded
+  // per-ticket figures, so the rows always add up to the headline.
+  const weekHours = roundHours(tickets.reduce((sum, t) => sum + (Number(t.hoursThisWeek) || 0), 0));
   return {
     ...tax,
     tickets,
+    weekHours,
+    weekTickets: tickets.filter((t) => (Number(t.hoursThisWeek) || 0) > 0).length,
     week: {
       start: week.start.toISOString(),
       end: week.end.toISOString(),
@@ -91,6 +99,16 @@ function enrichTax(tax, { shifts = DEFAULT_SHIFTS, now = new Date(), timeZone = 
       label: week.label,
     },
   };
+}
+
+/** A near-miss only counts if the other city was there within the same night. */
+const NEAR_MISS_MAX_MIN = 4 * 60;
+function isSameNight(miss) {
+  return Number.isFinite(miss.minutes) && miss.minutes > 0 && miss.minutes <= NEAR_MISS_MAX_MIN;
+}
+
+function sameNightOnly(miss) {
+  return miss && isSameNight(miss) ? miss : null;
 }
 
 function computeWeeklyReceipt({
@@ -103,13 +121,15 @@ function computeWeeklyReceipt({
   const week = weekRange(now, timeZone);
   const tickets = (tax && tax.tickets) || [];
   const hasWeekly = tickets.some((ticket) => typeof ticket.hoursThisWeek === 'number');
-  const lostRaw = hasWeekly
+  const lostRaw = tax && typeof tax.weekHours === 'number'
+    ? tax.weekHours
+    : hasWeekly
     ? tickets.reduce((sum, ticket) => sum + (Number(ticket.hoursThisWeek) || 0), 0)
     : (tax && tax.totalHours) || 0;
-  const hoursLost = Math.round(lostRaw);
+  const hoursLost = roundHours(lostRaw);
   const hoursSaved = overnight ? Math.round(Number(overnight.hoursSaved) || 0) : 0;
   const nearMisses = tickets
-    .filter((ticket) => ticket.nearMiss)
+    .filter((ticket) => ticket.nearMiss && isSameNight(ticket.nearMiss))
     .sort((a, b) => (b.hours || 0) - (a.hours || 0))
     .slice(0, 3)
     .map((ticket) => ticket.nearMiss);
@@ -117,7 +137,7 @@ function computeWeeklyReceipt({
     Array.isArray(shifts) && shifts.length >= 2 ? `${shifts[0].name} → ${shifts[1].name}` : '';
   const headline =
     hoursLost || hoursSaved
-      ? `This week: ${formatHours(hoursLost)} lost to the time-zone gap, ${formatHours(hoursSaved)} saved overnight.`
+      ? `This week: ${hoursLost} h lost to the time-zone gap, ${hoursSaved} h saved by overnight answers.`
       : 'No time-zone tax or overnight savings on this week’s receipt.';
   return {
     weekStart: week.start.toISOString(),

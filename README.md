@@ -8,6 +8,16 @@ It is built for a Lagos ↔ San Francisco handoff, but the idea is any two-city 
 
 ## What it does
 
+- **Tonight view (new).** The project page opens on **Tonight**:
+  - **10-second handoff** — Finish, Unblock, Leave closed, Ask: one line each, with a Copy button.
+  - **Handoff cost** — hours tickets waited on a sleeping city **since the start of last night** (for example *since 18:00 PT*), the same window Ghost Hours replays, plus anything still waiting now. It moves once a minute and each ticket stops counting when its city wakes. Dollars are a translation at the team's own editable rate; the basis line says exactly what is counted.
+  - **One set of numbers.** Three measures, always labelled: *waited overnight* (Ghost Hours), *waited since 18:00 PT* (the cost, the 10-second card and the handoff note), and *blocked 16h, since 17:40 PT* (aged blockers, counted from now on every load). Rovo receives the same labelled fields.
+  - **Ghost Hours** — a scrubbable replay of last night: every comment, status change and handoff while the incoming city slept, bars for the hours each ticket waited (red: waiting on the city that slept; amber: waiting on the other city), and a next move at 09:00. **Have Rovo write it** opens the Orbit agent, which writes the next move from the replay and saves it back; the page then labels it *Written by Rovo*.
+  - **Handoff note** — drafted from the brief (every line cites an issue key), editable, posted as a Jira comment on up to five brief tickets, or drafted and posted by Rovo after you approve.
+  - **Don't wake them** — each person's city, local time, and whether to ping now or hold until their start. Rovo is told never to suggest an urgent ping to someone off shift.
+  - **Weekly handoff score** — this week's mean against last week, best and weakest day.
+  - **Handoff log** — every posted note, newest first, with **Copy as Confluence page** (pastes as a heading and table; no Confluence permission needed).
+- **Real-project tax.** On your own tickets (not only the demo), Orbit reads comment authors, status and assignee changes (changelog) and each person's Jira time zone, and works out when a ticket started waiting on the other city. If profiles hide time zones, tax stays at zero rather than guessing.
 - **Time-zone tax.** Rebuilds when a ticket was waiting on the other city and counts only weekday, off-shift hours. Weekends and a city’s own overnight are not tax. A weekly receipt shows hours lost versus hours saved by answering questions overnight, plus near-misses (“Alex was online 80 min after the handoff”).
 - **Awake and knows.** Routing is “who is on the waiting side **and** has knowledge,” not merely “anyone in that city.” Knowledge comes from assignees, commenters, component leads, and similar closed tickets.
 - **Overnight answers.** Ask a question that would otherwise wait until the other morning. If the brief already has a locked decision or almost-done work that answers it, Orbit answers now, with issue keys as citations. If it cannot, the question is queued.
@@ -18,13 +28,13 @@ It is built for a Lagos ↔ San Francisco handoff, but the idea is any two-city 
 
 ## Screenshots
 
-From the 4K demo (Friday 14:00 PT / 23:00 WAT handoff story):
+From the Monday 12:18 WAT capture (San Francisco → Lagos handoff) used in the demo video:
 
-| Weekly receipt | Routing | Validated score |
+| Tonight | Ghost Hours | Full brief |
 | --- | --- | --- |
-| ![Weekly receipt](video/stills/02-receipt.png) | ![Awake and knows](video/stills/04-routing.png) | ![Handoff score](video/stills/06-validated-score.png) |
+| ![Tonight](shots/v9/00-tonight-full.png) | ![Ghost Hours](shots/v9/01-ghost-hours-end.png) | ![Full brief](shots/v9/08-full-brief.png) |
 
-Demo video (captioned, under five minutes): [`video/orbit-demo-v2-4k.mp4`](video/orbit-demo-v2-4k.mp4) and a 1080p share encode [`video/orbit-demo-v2-share.mp4`](video/orbit-demo-v2-share.mp4). Subtitles: [`video/orbit-demo.srt`](video/orbit-demo.srt).
+Demo video (captioned, about 2½ minutes): [`video/final/orbit-demo-v3.mp4`](video/final/orbit-demo-v3.mp4).
 
 ## Install
 
@@ -54,7 +64,9 @@ The app registers a Rovo agent named **Orbit**. Prefer the production agent (no 
 - Is the v2 API final?
 - What was answered overnight?
 
-Actions: `get-latest-brief`, `get-almost-done`, `get-decisions`, `ask-overnight-question`, `get-overnight-answers`. The agent is instructed to quote the brief’s `whoToAsk` / `routing.items` exactly.
+Also try: “What happened while I slept?” (Ghost Hours, then saves a next move) and “Draft my handoff note” (drafts, asks before posting).
+
+Actions: `get-latest-brief`, `get-almost-done`, `get-decisions`, `ask-overnight-question`, `get-overnight-answers`, `get-ghost-hours`, `save-next-move`, `draft-handoff`, `post-handoff`. `save-next-move` and `post-handoff` are CREATE actions, so Rovo asks for confirmation before running them. The agent is instructed to quote the brief’s `whoToAsk` / `routing.items` exactly.
 
 ## Seeded-demo disclosure
 
@@ -67,7 +79,7 @@ Please read the on-screen disclaimers on the cards themselves. In short:
 
 Demo tickets carry labels such as `relay-demo` for compatibility. Do not treat the SUN project as a production backlog.
 
-The Friday 14:00 PT / 23:00 WAT figures in the video (around 158 hours lost, 174 saved, Alex awake for SUN-8 and SUN-7, a provisional score around 90, 93 after Accept the baton) are from that injected-clock story. A live Saturday or a Lagos morning will show different clocks and wake times; the seeded tax and knowledge should stay in the same neighbourhood after a fresh demo load.
+The figures in the video (63.7 h since 18:00 WAT, 60.4 h overnight, 23.8 h this week across 6 tickets, SUN-8 blocked 19h since 17:40 WAT, score 79 provisional) are from a Monday 12:18 WAT capture. At another time the clocks, wake times and hours will differ; the rules behind them do not.
 
 ## How to run and deploy
 
@@ -99,7 +111,7 @@ Default shifts are Lagos 09:00–18:00 WAT and San Francisco 09:00–18:00 PT. *
 ```
 app/                  Forge app (manifest, resolver, Rovo actions, tests, Custom UI)
 logo/                 Orbit mark
-video/stills/         4K stills from the demo
+shots/v9/            stills from the 12:18 WAT capture used in the video
 video/orbit-demo-*.mp4
 TESTING-NOTES.md      Judge / reviewer click-through
 DEVPOST.md            Devpost submission text

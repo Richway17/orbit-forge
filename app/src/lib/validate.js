@@ -56,7 +56,8 @@ function requirePropertyKey(value) {
 
 function projectSearchJql(projectKey) {
   const key = requireProjectKey(projectKey);
-  return `project = "${key}" AND updated >= -3d ORDER BY updated DESC`;
+  // Demo tickets stay in scope even when nobody touched them for days.
+  return `project = "${key}" AND (updated >= -3d OR labels = "relay-demo") ORDER BY updated DESC`;
 }
 
 function normalizeQuestion(value) {

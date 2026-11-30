@@ -61,6 +61,20 @@ export default function ScoreCard({ score }) {
           ))}
         </div>
       ) : null}
+      {trend && trend.weekly ? (
+        <div className="score-week">
+          <span className="score-week-value num">{trend.weekly.score}</span>
+          <div>
+            <p className="score-week-name">Weekly handoff score</p>
+            <p className="score-week-copy num">
+              {trend.weekly.delta == null
+                ? `${trend.weekly.days} handoffs this week`
+                : `${trend.weekly.delta > 0 ? '+' : ''}${trend.weekly.delta} vs last week (${trend.weekly.previous})`}
+              {` · best ${trend.weekly.best.label} ${trend.weekly.best.score} · weakest ${trend.weekly.worst.label} ${trend.weekly.worst.score}`}
+            </p>
+          </div>
+        </div>
+      ) : null}
       {trend ? (
         <div className="score-trend-block">
           <p className="score-trend-kicker">Two-week trend</p>

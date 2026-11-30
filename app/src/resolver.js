@@ -19,6 +19,8 @@ const {
 } = require('./brief/service');
 const { batonKey } = require('./brief/baton');
 const { askOvernight } = require('./questions/ask');
+const { postHandoff } = require('./handoff/draft');
+const { saveCostRate } = require('./handoff/cost');
 
 const resolver = new Resolver();
 
@@ -86,7 +88,7 @@ resolver.define('getBrief', async (req) => {
     const projectKey = ctx.projectKey;
     const missing = needProject(ctx);
     if (missing) return missing;
-    const brief = await getOrCompileBrief({ kvs, projectKey, clients: userClients() });
+    const brief = await getOrCompileBrief({ kvs, projectKey, clients: userClients(), allowStale: true });
     if (brief && brief.baton && brief.baton.acceptedAt) {
       const client = asUser();
       await backfillBatonWrites({
@@ -102,6 +104,17 @@ resolver.define('getBrief', async (req) => {
     return brief;
   } catch (err) {
     return fail(err, 'Could not load the Orbit brief.');
+  }
+});
+
+resolver.define('refreshBrief', async (req) => {
+  try {
+    const ctx = projectFrom(req);
+    const missing = needProject(ctx);
+    if (missing) return missing;
+    return await getOrCompileBrief({ kvs, projectKey: ctx.projectKey, clients: userClients() });
+  } catch (err) {
+    return fail(err, 'Could not refresh the Orbit brief.');
   }
 });
 
@@ -193,6 +206,39 @@ resolver.define('askOvernight', async (req) => {
     return result;
   } catch (err) {
     return fail(err, 'Could not ask that overnight question.');
+  }
+});
+
+resolver.define('postHandoff', async (req) => {
+  try {
+    const ctx = projectFrom(req);
+    const missing = needProject(ctx);
+    if (missing) return missing;
+    const payload = (req && req.payload) || {};
+    const brief = await getOrCompileBrief({ kvs, projectKey: ctx.projectKey, clients: userClients() });
+    const client = asUser();
+    const posted = await postHandoff({
+      kvs,
+      requestJira: client.requestJira.bind(client),
+      route,
+      projectKey: ctx.projectKey,
+      brief,
+      text: payload.text,
+      issueKeys: payload.issueKeys,
+      via: 'orbit',
+    });
+    return { posted };
+  } catch (err) {
+    return fail(err, 'Could not post the handoff note.');
+  }
+});
+
+resolver.define('saveCostRate', async (req) => {
+  try {
+    const rate = await saveCostRate(kvs, req && req.payload && req.payload.rate);
+    return { rate };
+  } catch (err) {
+    return fail(err, 'Could not save the hourly rate.');
   }
 });
 

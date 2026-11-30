@@ -34,7 +34,7 @@ function buildDemoQuestions(brief, { now = new Date(), shifts } = {}) {
   const askedAt = now instanceof Date ? now.toISOString() : new Date(now).toISOString();
   return DEMO_QUESTIONS.map((spec) => {
     const result = answerQuestion(spec.question, { brief });
-    return buildQuestion({
+    const record = buildQuestion({
       id: spec.id,
       projectKey: brief && brief.projectKey,
       question: spec.question,
@@ -46,6 +46,7 @@ function buildDemoQuestions(brief, { now = new Date(), shifts } = {}) {
       now,
       result,
     });
+    return { ...record, demo: true };
   });
 }
 

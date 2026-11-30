@@ -19,7 +19,7 @@ function itemWho(item) {
 }
 
 function itemTag(item) {
-  if (item.ageLabel) return { text: item.ageLabel, blocked: true };
+  if (item.ageLabel) return { text: item.ageLabel, blocked: true, title: item.sinceLabel ? `Blocked ${item.sinceLabel}` : undefined };
   return null;
 }
 
@@ -48,10 +48,11 @@ export default function SectionCard({ title, subtitle, items, empty }) {
                 <div className="item-body">
                   <div className="item-summary">{item.summary}</div>
                   {note ? <div className="item-note">{note}</div> : null}
+                  {item.sinceLabel ? <div className="item-note num">Blocked {item.sinceLabel}</div> : null}
                 </div>
                 <div className="item-meta">
                   {who ? <span className="item-who">{who}</span> : null}
-                  {tag ? <span className={tag.blocked ? 'tag tag-blocked' : 'tag'}>{tag.text}</span> : null}
+                  {tag ? <span className={tag.blocked ? 'tag tag-blocked' : 'tag'} title={tag.title}>{tag.text}</span> : null}
                 </div>
               </li>
             );

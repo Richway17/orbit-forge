@@ -71,6 +71,14 @@ function DayBand({ day }) {
   );
 }
 
+function weekly(ticket) {
+  return typeof ticket.hoursThisWeek === 'number' ? ticket.hoursThisWeek : ticket.hours || 0;
+}
+
+function fmt(hours) {
+  return (Math.round((Number(hours) || 0) * 10) / 10).toFixed(1);
+}
+
 function TicketRow({ ticket, now }) {
   const unblock = ticket.unblockedBy;
   const overlap = liveOverlap(ticket.overlap, now);
@@ -82,7 +90,7 @@ function TicketRow({ ticket, now }) {
         </button>
         <div className="tax-item-summary">{ticket.summary}</div>
         <div className="tax-item-hours">
-          <span className="num">{ticket.hours}</span> h lost
+          <span className="num">{fmt(weekly(ticket))}</span> h this week
           {ticket.waitingOn ? <span className="tax-waiting">Waiting on {ticket.waitingOn}</span> : null}
         </div>
       </div>
@@ -95,7 +103,7 @@ function TicketRow({ ticket, now }) {
         </p>
       ) : null}
       <div className="tax-days">
-        {(ticket.days || []).map((day) => (
+        {(ticket.days || []).slice(-2).map((day) => (
           <DayBand key={day.date} day={day} />
         ))}
       </div>
@@ -103,42 +111,64 @@ function TicketRow({ ticket, now }) {
   );
 }
 
-export default function TaxMeter({ tax, now }) {
+/**
+ * The Full brief's weekly card: one total (the sum of the rows below), the
+ * hours saved by overnight answers, and same-night near-misses. Laid out like
+ * Tonight's cost card.
+ */
+export default function TaxMeter({ tax, receipt, now }) {
   const [expanded, setExpanded] = useState(false);
   if (!tax) return null;
-  const tickets = tax.tickets || [];
+  const tickets = (tax.tickets || []).filter((t) => weekly(t) > 0);
   const visible = expanded ? tickets : tickets.slice(0, 3);
   const hidden = Math.max(0, tickets.length - 3);
+  const lost = typeof tax.weekHours === 'number' ? tax.weekHours : receipt ? receipt.hoursLost : 0;
+  const saved = receipt ? receipt.hoursSaved : 0;
+  const misses = (receipt && receipt.nearMisses) || [];
+  const label = (tax.week && tax.week.label) || (receipt && receipt.weekLabel) || '';
 
   return (
-    <section className="tax-card" aria-label="Time-zone tax">
-      <div className="tax-hero">
-        <div className="tax-total num">{Math.round(tax.totalHours || 0)}</div>
-        <div className="tax-copy">
-          <div className="tax-kicker">Hours lost to the time-zone gap</div>
-          <p className="tax-headline">{tax.headline}</p>
-          {tax.ticketCount ? (
-            <p className="tax-sub">
-              {tax.ticketCount} ticket{tax.ticketCount === 1 ? '' : 's'} waited for someone asleep in the other city. Older days are shown lighter.
-            </p>
-          ) : (
-            <p className="tax-sub">No ticket waited overnight for the other city on this brief.</p>
-          )}
+    <section className="tax-card week" aria-label="This week's time-zone tax">
+      <p className="cost-kicker">This week{label ? <span className="week-label">{label}</span> : null}</p>
+      <div className="week-figures">
+        <div>
+          <p className="cost-hours num">{fmt(lost)}<span className="cost-unit"> h</span></p>
+          <p className="cost-what">lost to the time-zone gap · {tickets.length} ticket{tickets.length === 1 ? '' : 's'}</p>
+        </div>
+        <div>
+          <p className="cost-hours num is-saved">{saved}<span className="cost-unit"> h</span></p>
+          <p className="cost-what">saved by overnight answers</p>
         </div>
       </div>
+      {misses.length ? (
+        <ul className="week-misses">
+          {misses.map((row) => (
+            <li key={row.key}>
+              <span className="week-miss-tag">Near-miss</span>
+              <button type="button" className="tensec-key" onClick={() => openIssue(row.key)}>{row.key}</button>
+              <span>{row.copy}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {visible.length ? (
         <ul className="tax-list">
           {visible.map((ticket) => (
             <TicketRow ticket={ticket} now={now} key={ticket.key} />
           ))}
         </ul>
-      ) : null}
+      ) : (
+        <p className="tax-sub">No ticket waited on a sleeping city this week.</p>
+      )}
       {hidden > 0 ? (
         <button type="button" className="btn tax-toggle" onClick={() => setExpanded((value) => !value)}>
           {expanded ? 'Show top 3' : `Show all ${tickets.length}`}
         </button>
       ) : null}
-      {tax.disclaimer ? <p className="tax-disclaimer">{tax.disclaimer}</p> : null}
+      <p className="cost-basis">
+        Weekday hours a ticket waited while the city it needed was off shift, from Monday 00:00 WAT to now. Rows add up to the total. Bars show yesterday and today, by Lagos day.
+        {tax.disclaimer ? ` ${tax.disclaimer}` : ''}
+      </p>
     </section>
   );
 }

@@ -3,15 +3,14 @@
 const { requireIssueKey, requirePropertyKey, requireProjectKey } = require('../lib/validate');
 
 function adfDoc(text) {
+  const lines = String(text).split('\n').filter((line) => line.trim().length);
   return {
     type: 'doc',
     version: 1,
-    content: [
-      {
-        type: 'paragraph',
-        content: [{ type: 'text', text: String(text) }],
-      },
-    ],
+    content: (lines.length ? lines : [String(text)]).map((line) => ({
+      type: 'paragraph',
+      content: [{ type: 'text', text: line }],
+    })),
   };
 }
 

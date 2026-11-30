@@ -139,6 +139,16 @@ function findNearMiss(ticket, { shifts = DEFAULT_SHIFTS, now = new Date(), peopl
  * Live overlap / closing window for a ticket still waiting on the other city.
  * `now` is injectable so the result is deterministic in tests.
  */
+function clockIn(date, tz) {
+  return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }).format(date);
+}
+
+function zoneShort(tz) {
+  if (tz === 'America/Los_Angeles') return 'PT';
+  if (tz === 'Africa/Lagos') return 'WAT';
+  return String(tz || '').split('/').pop().replace(/_/g, ' ');
+}
+
 function computeOverlap(ticket, { shifts = DEFAULT_SHIFTS, now = new Date(), people = DEFAULT_PEOPLE } = {}) {
   if (!ticket || !ticket.waitingOn) return null;
   const person = suggestUnblocker(ticket, { shifts, now, people });
@@ -162,6 +172,7 @@ function computeOverlap(ticket, { shifts = DEFAULT_SHIFTS, now = new Date(), peo
       key,
       windowStart: start ? start.toISOString() : null,
       windowEnd: end.toISOString(),
+      timezone: shift.timezone,
       minutesLeft: Math.round(ms / 60000),
       copy: `${formatSpan(ms)} left to move ${key} while ${name} is still awake`,
     };
@@ -173,6 +184,16 @@ function computeOverlap(ticket, { shifts = DEFAULT_SHIFTS, now = new Date(), peo
     const startParts = zonedParts(w.lastStart || lastEnd, shift.timezone);
     if (!WEEKEND.has(startParts.weekday) || (w.lastStart && lastEnd > handoffAt)) {
       const ms = instant.getTime() - lastEnd.getTime();
+      let back = w.nextStart;
+      if (back && isWeekend(back, shift.timezone)) {
+        const later = opportunityWindow(shift, back);
+        if (later) back = later.start;
+      }
+      // Fixed clock times, not a "missed by" figure that grows all day.
+      const zone = zoneShort(shift.timezone);
+      const copy = back
+        ? `Missed ${name}: off shift since ${clockIn(lastEnd, shift.timezone)} ${zone}, back ${clockIn(back, shift.timezone)} ${zone}`
+        : `Missed ${name}: off shift since ${clockIn(lastEnd, shift.timezone)} ${zone}`;
       return {
         state: 'missed',
         personName: person.displayName,
@@ -180,8 +201,9 @@ function computeOverlap(ticket, { shifts = DEFAULT_SHIFTS, now = new Date(), peo
         key,
         windowStart: w.lastStart ? w.lastStart.toISOString() : null,
         windowEnd: lastEnd.toISOString(),
+        nextStart: back ? back.toISOString() : null,
         minutesAgo: Math.round(ms / 60000),
-        copy: `missed ${name} by ${formatSpan(ms)}`,
+        copy,
       };
     }
   }
@@ -245,7 +267,7 @@ function liveOverlap(overlap, now = new Date()) {
       state: 'missed',
       firstName: name,
       minutesAgo: Math.round(ms / 60000),
-      copy: `missed ${name} by ${formatSpan(ms)}`,
+      copy: `Missed ${name}: off shift since ${overlap.timezone ? `${clockIn(end, overlap.timezone)} ${zoneShort(overlap.timezone)}` : `${clockIn(end, 'UTC')} UTC`}`,
     };
   }
   return overlap;

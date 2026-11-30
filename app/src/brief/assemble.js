@@ -50,7 +50,7 @@ function headlineFor(brief) {
     parts.push(countWord(brief.agedBlockers.length, 'blocker') + ' aged overnight');
   }
   if (!parts.length) {
-    return 'Quiet handoff — nothing almost done, locked, or aging overnight.';
+    return 'Quiet handoff. Nothing is nearly done, locked, or aging overnight.';
   }
   if (parts.length === 1) return parts[0].charAt(0).toUpperCase() + parts[0].slice(1) + '.';
   const last = parts.pop();
@@ -149,6 +149,10 @@ function assembleBrief({
       status: item.status,
       ageHours: Math.round(item.blockerAgeHours),
       ageLabel: formatBlockedAge(item.blockerAgeHours),
+      // Kept so the age can be recomputed from "now" on every load instead of freezing at compile time.
+      blockedSince: Number.isFinite(item.blockerAgeHours)
+        ? new Date((now instanceof Date ? now : new Date(now)).getTime() - item.blockerAgeHours * 3600000).toISOString()
+        : null,
       reason: item.blockerAgeHours >= 8
         ? formatBlockedAge(item.blockerAgeHours)
         : 'Marked as aged for the handoff',

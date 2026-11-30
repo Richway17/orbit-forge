@@ -1,7 +1,17 @@
 'use strict';
 
 const { handler } = require('./resolver');
-const { getLatestBrief, getAlmostDone, getDecisions, askOvernightQuestion, getOvernightAnswers } = require('./actions');
+const {
+  getLatestBrief,
+  getAlmostDone,
+  getDecisions,
+  askOvernightQuestion,
+  getOvernightAnswers,
+  getGhostHours,
+  saveNextMove,
+  draftHandoffNote,
+  postHandoffNote,
+} = require('./actions');
 const { compileDueBriefs } = require('./scheduled');
 
 module.exports = {
@@ -12,4 +22,8 @@ module.exports = {
   askOvernightQuestion,
   getOvernightAnswers,
   compileDueBriefs,
+  getGhostHours,
+  saveNextMove,
+  draftHandoffNote,
+  postHandoffNote,
 };

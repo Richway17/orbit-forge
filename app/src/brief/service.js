@@ -15,12 +15,21 @@ const { enrichBrief, taxMissingLiveFields } = require('../tax/receipt');
 const { knowledgeForBrief, routeBrief, refreshRouting, alignPeopleOnBrief } = require('../routing/suggest');
 const { TREND_KEY, buildDemoTrend, summarizeTrend, mergeToday, ymd, recentWeekdays } = require('./trend');
 
+const { buildGhostHours } = require('../ghost/replay');
+const { NEXT_MOVE_KEY, draftNextMove } = require('../ghost/nextMove');
+const { liveHandoffCost, nightHandoffCost, loadCostRate, captureWaits } = require('../handoff/cost');
+const { formatBlockedAge } = require('./blockedSince');
+const { wakeGuard } = require('../handoff/guard');
+const { HANDOFF_KEY, draftHandoff, loadHandoffLog } = require('../handoff/draft');
+
 const SHIFTS_KEY = 'shifts';
 const WATCHED_KEY = 'watched-projects';
 const BATON_PROPERTY = 'relay-baton';
 const briefKey = (projectKey) => `brief:${String(projectKey).toUpperCase()}`;
 // Bump this when cached briefs must be rebuilt on next load (both environments).
-const BRIEF_SCHEMA = 4;
+const BRIEF_SCHEMA = 6;
+// Page and Rovo share one stored brief; older than this, it is rebuilt.
+const MAX_BRIEF_AGE_MS = 10 * 60 * 1000;
 const compileStampKey = (projectKey, outgoing) =>
   `compiled:${String(projectKey).toUpperCase()}:${outgoing.id}:${outgoing.window.end.toISOString()}`;
 
@@ -188,6 +197,84 @@ async function attachOvernight(kvs, brief, opts = {}) {
     commentsByIssue: opts.commentsByIssue || {},
   });
   await attachScore(kvs, brief, { now });
+  await attachHandoff(kvs, brief, { now, shifts: usedShifts });
+  return brief;
+}
+
+/**
+ * Blocker ages always count from "now". The demo uses the moment the blocker
+ * was handed over in last night's replay, so the card, the note and Rovo say
+ * the same thing Ghost Hours shows.
+ */
+function sinceLabel(iso, tz) {
+  try {
+    const hm = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz || 'UTC' }).format(new Date(iso));
+    const zone = tz === 'America/Los_Angeles' ? 'PT' : tz === 'Africa/Lagos' ? 'WAT' : String(tz || 'UTC').split('/').pop().replace(/_/g, ' ');
+    return `since ${hm} ${zone}`;
+  } catch (_) {
+    return null;
+  }
+}
+
+function reconcileBlockerAges(brief, now) {
+  try {
+    return reconcileAges(brief, now);
+  } finally {
+    (brief.agedBlockers || []).sort((a, b) => (b.ageHours || 0) - (a.ageHours || 0));
+  }
+}
+
+function reconcileAges(brief, now) {
+  const lanes = new Map(((brief.ghostHours && brief.ghostHours.lanes) || []).map((l) => [l.key, l]));
+  const simulated = Boolean(brief.ghostHours && brief.ghostHours.simulated);
+  for (const b of brief.agedBlockers || []) {
+    const lane = lanes.get(b.key);
+    const fallback = Number.isFinite(b.ageHours) && brief.generatedAt
+      ? new Date(Date.parse(brief.generatedAt) - b.ageHours * 3600000).toISOString()
+      : null;
+    const since = (simulated && lane && lane.blockedAt) || b.blockedSince || fallback;
+    if (!since) continue;
+    const hours = Math.max(0, (now - new Date(since)) / 3600000);
+    b.blockedSince = since;
+    b.sinceLabel = sinceLabel(since, brief.incomingShift && brief.incomingShift.timezone);
+    b.ageHours = Math.round(hours);
+    b.ageLabel = formatBlockedAge(hours);
+    b.reason = formatBlockedAge(hours);
+    for (const f of brief.first15 || []) {
+      if (f.key === b.key && /^Blocked/i.test(String(f.reason || ''))) f.reason = `Blocked for ${b.ageHours} hours`;
+    }
+  }
+}
+
+/**
+ * Live cost, the wake guard, the handoff note and the Ghost Hours next move.
+ * Recomputed on every load so the clock-dependent parts never go stale.
+ */
+async function attachHandoff(kvs, brief, { now = new Date(), shifts = [] } = {}) {
+  if (!brief || !brief.projectKey) return brief;
+  const rate = await loadCostRate(kvs);
+  reconcileBlockerAges(brief, now);
+  brief.wakeGuard = wakeGuard({ brief, shifts, now });
+  const cities = brief.wakeGuard.cities || [];
+  brief.handoffCost = brief.ghostHours && brief.ghostHours.window
+    ? nightHandoffCost({ ghost: brief.ghostHours, shifts, rate, now, issuesScanned: brief.issuesScanned || 0 })
+    : liveHandoffCost({
+    tax: brief.timeZoneTax,
+    waits: brief.liveWaits || [],
+    compiledAt: brief.generatedAt,
+    asleep: (idOrName) => cities.some((c) => (c.id === idOrName || c.name === idOrName) && !c.awake),
+    issuesScanned: brief.issuesScanned || 0,
+    rate,
+    now,
+  });
+  const draft = draftHandoff(brief, { guard: brief.wakeGuard, cost: brief.handoffCost });
+  const posted = kvs ? await kvs.get(HANDOFF_KEY(brief.projectKey, brief.outgoingShift && brief.outgoingShift.endedAt)) : null;
+  brief.handoff = { ...draft, posted: posted || null };
+  brief.handoffLog = await loadHandoffLog(kvs, brief.projectKey);
+  if (brief.ghostHours && brief.ghostHours.window) {
+    const saved = kvs ? await kvs.get(NEXT_MOVE_KEY(brief.projectKey, brief.ghostHours.window.end)) : null;
+    brief.ghostHours.nextMove = saved || draftNextMove(brief);
+  }
   return brief;
 }
 
@@ -269,12 +356,43 @@ async function compileBrief({ kvs, projectKey, clients, source = 'jira', now = n
     shifts,
     now,
   });
+  brief.issuesScanned = (fetched.issues || []).length;
+  brief.liveWaits = captureWaits(brief.timeZoneTax);
+  try {
+    brief.ghostHours = buildGhostHours({
+      issues: fetched.issues || [],
+      commentsByIssue: fetched.commentsByIssue || {},
+      histories,
+      tax: brief.timeZoneTax,
+      shifts,
+      incoming: brief.incomingShift,
+      outgoing: brief.outgoingShift,
+      now,
+    });
+  } catch (err) {
+    console.log(JSON.stringify({ event: 'orbit.ghostHoursFailed', error: err && err.message }));
+    brief.ghostHours = null;
+  }
   await watchProject(kvs, projectKey);
   const { outgoing } = outgoingIncoming(shifts, now);
   await kvs.set(compileStampKey(projectKey, outgoing), brief.generatedAt);
   await attachBaton(kvs, brief);
   await attachOvernight(kvs, brief, { now, shifts, issues: fetched.issues || [], commentsByIssue: fetched.commentsByIssue || {} });
   await kvs.set(briefKey(projectKey), brief);
+  // Counts only — no names or ticket text in logs.
+  console.log(JSON.stringify({
+    event: 'orbit.compiled',
+    projectKey,
+    issues: brief.issuesScanned,
+    changelogEvents: (fetched.issues || []).reduce((n, i) => n + ((i.changelogEvents && i.changelogEvents.length) || 0), 0),
+    zonedPeople: (fetched.issues || []).filter((i) => i.assignee && i.assignee.timeZone).length,
+    taxHours: brief.timeZoneTax && brief.timeZoneTax.totalHours,
+    simulated: Boolean(brief.timeZoneTax && brief.timeZoneTax.simulated),
+    ghostEvents: brief.ghostHours ? brief.ghostHours.totals.events : null,
+    ghostNightsAgo: brief.ghostHours ? brief.ghostHours.window.nightsAgo : null,
+    costHours: brief.handoffCost && brief.handoffCost.hours,
+    waitingNow: brief.handoffCost && brief.handoffCost.waitingNow.length,
+  }));
   return brief;
 }
 
@@ -290,7 +408,15 @@ async function getOrCompileBrief(opts) {
       const missingScore = !(existing.handoffScore && existing.handoffScore.trend);
       const unhydratedDemo = needsDemoHydration(existing);
       const staleSchema = existing.schema !== BRIEF_SCHEMA;
-      if (!check.stale && existing.timeZoneTax && !missingLive && !missingRouting && !missingScore && !unhydratedDemo && !staleSchema) {
+      const age = now.getTime() - Date.parse(existing.generatedAt || 0);
+      const old = !(age >= 0 && age <= (opts.maxAgeMs || MAX_BRIEF_AGE_MS));
+      const sound = !check.stale && existing.timeZoneTax && !missingLive && !missingRouting && !missingScore && !unhydratedDemo && !staleSchema;
+      if (sound && old && opts.allowStale) {
+        // Show the last brief instantly; the page asks for a rebuild straight after.
+        existing.stale = true;
+        return existing;
+      }
+      if (sound && !old) {
         console.log(JSON.stringify({
           event: 'relay.getOrCompileBrief',
           projectKey: opts.projectKey,
@@ -304,7 +430,7 @@ async function getOrCompileBrief(opts) {
         event: 'relay.getOrCompileBrief',
         projectKey: opts.projectKey,
         rebuilt: true,
-        reason: check.stale ? check.reason : staleSchema ? 'schema' : unhydratedDemo ? 'unhydrated-demo' : missingLive ? 'missing-receipt' : missingRouting ? 'missing-routing' : missingScore ? 'missing-score' : 'missing-tax',
+        reason: check.stale ? check.reason : staleSchema ? 'schema' : sound && old ? 'age' : unhydratedDemo ? 'unhydrated-demo' : missingLive ? 'missing-receipt' : missingRouting ? 'missing-routing' : missingScore ? 'missing-score' : 'missing-tax',
         brief: check.brief,
         expected: check.expected || null,
       }));
@@ -478,11 +604,13 @@ async function acceptBaton({
 }
 
 module.exports = {
+  attachHandoff,
   SHIFTS_KEY,
   WATCHED_KEY,
   BATON_PROPERTY,
   briefKey,
   BRIEF_SCHEMA,
+  MAX_BRIEF_AGE_MS,
   loadShifts,
   saveShifts,
   watchProject,

@@ -28,7 +28,7 @@ The builder still has to turn on **Sharing** in the Atlassian developer console 
 2. Choose the Jira site to install onto.
 3. Review the three scopes Orbit asks for, then install:
    - `read:jira-work` — read issues, comments, and changelog used to compile the brief.
-   - `write:jira-work` — used only to seed the Lagos–SF demo, stamp demo tax history on those tickets, and write the baton-pass comment and property when someone accepts or flags the handover.
+   - `write:jira-work` — used only to seed the Lagos–SF demo, stamp demo tax history on those tickets, write the baton-pass comment and property when someone accepts or flags the handover, and post a handoff note you (or Rovo, after you confirm) choose to post.
    - `storage:app` — store briefs, overnight questions, and the score trend in app storage.
 4. There is no external egress. The production version is eligible for **Runs on Atlassian**.
 
@@ -64,13 +64,33 @@ Official guide: [Distribute your apps](https://developer.atlassian.com/platform/
 
 Default shifts are **Lagos 09:00–18:00 WAT** (`Africa/Lagos`) and **San Francisco 09:00–18:00 PT** (`America/Los_Angeles`). In November, that is 08:00–17:00 UTC and 17:00–02:00 UTC.
 
-The brief uses the **live clock**. Overlap countdown copy, who is outgoing/incoming, and whether the score is still provisional will change with the current weekday and time. The Friday 14:00 PT / 23:00 WAT story in the demo video and screenshots is the handoff moment the product is designed around; a weekend or a Lagos morning will look different on the clocks, but the seeded tax, receipt, overnight answers, and routing knowledge remain.
+The brief uses the **live clock**. Overlap countdown copy, who is outgoing/incoming, and whether the score is still provisional will change with the current weekday and time. The demo video and screenshots come from a Monday 12:18 WAT capture (San Francisco → Lagos). At another time the clocks, wake times and countdowns will look different; the seeded tax, overnight answers and routing knowledge stay the same.
+
+---
+
+## 2a. Tonight view (Ghost Hours, cost, handoff note)
+
+The page opens on **Tonight**.
+
+1. **10-second handoff** (top left) — one line each for Finish, Unblock, Leave closed and Ask. **Copy** puts it on the clipboard.
+2. **Handoff cost** (top right) — hours tickets waited on a sleeping city since the start of last night (*since 18:00 PT*), split into *overnight (Ghost Hours)* and *since 09:00 PT*. When a ticket is still waiting on a city that is off shift, the **Live** dot shows and the hours move once a minute until that city wakes. The 10-second card and the handoff note's last line show the same figure. Click the **$/h** rate to change your team's blended rate; the dollar line is a translation, the hours are the measurement.
+3. **Ghost Hours** — drag the slider or click **Replay the night**. The clock shows both cities. Bars are hours a ticket waited while the city it needed was asleep — red for the city that slept, amber for the other city (hover a bar for its hours); dots are comments and status changes. At 09:00 the **next move** appears. Click **Have Rovo write it**: the Orbit agent opens in Rovo, reads the replay (`get-ghost-hours`), writes a next move, and saves it (`save-next-move`, which Rovo asks you to confirm). Refresh the page: the card now says *Written by Rovo*.
+4. **Handoff note** (expand) — the **Don't wake them** row shows each person's local time and whether to ping or hold. Edit the draft and click **Post to N tickets** to add it as a Jira comment on those brief tickets, or click **Draft with Rovo** and approve the post in chat.
+5. **Weekly handoff score** and **Handoff log** (expand) — the log lists each posted note; **Copy as Confluence page** pastes as a heading and table into any Confluence page.
+
+Aged blockers read *Blocked 16h* with *since 17:40 PT* underneath. Ghost Hours counts only from 18:00, so its bar for the same ticket can be slightly shorter; both are labelled. On an empty board, Tonight shows one *Quiet night* panel with **Load Lagos–SF demo** and nothing else.
+
+The Rovo agent is named **Orbit** (agent key `orbit-agent`). An older dev install that still lists an agent called *Relay* is showing a stale record from the previous key; reload Rovo and pick Orbit.
+
+On the demo, Ghost Hours re-stages the eight demo tickets against **last night's** real window each time the brief compiles, so it always reads as last night (labelled “Demo night reconstructed”). Demo tax stamps are refreshed once per Lagos day. On a real project, Ghost Hours and the cost come from your Jira comments, changelog and people's time zones; nothing is staged.
+
+Confluence: Orbit does not write to Confluence directly. That would need Confluence scopes and a Confluence install, which every Jira-only judge would have to approve. The log's Confluence copy needs no permission.
 
 ---
 
 ## 3. What to click
 
-Work top to bottom on the project page.
+These are on the **Full brief** tab. Work top to bottom.
 
 1. **Weekly receipt** — hours lost this week versus hours saved by answering questions overnight, plus the top near-misses (“Alex was online 80 min after the handoff”).
 2. **Time-zone tax** — total hours tickets waited for the other city while that city was off-shift (weekdays only; weekends and a city’s own overnight are not tax). Expand **Show all** if more than three tickets are listed. Watch the overlap line: either a live countdown (“…left to move SUN-8 while Alex is still awake”) or a near-miss after the window closes.
@@ -101,16 +121,18 @@ None of the above is hidden in the UI. If a card is using reconstructed data, it
 
 ---
 
-## 5. What “good” looks like on the Friday handoff story
+## 5. What “good” looks like (the video capture, Monday 12:18 WAT)
 
-These figures match a brief compiled against a Friday 22:00 UTC clock (23:00 WAT / 14:00 PT), which is the video and screenshot scenario. Live numbers can differ with the current clock, but they should stay in the same neighbourhood after a fresh **Load Lagos–SF demo**.
+These figures come from the brief behind the demo video (San Francisco → Lagos, compiled at 11:18 UTC on Monday 30 November). Live numbers move with the clock; the rules do not.
 
 | Area | What you should see |
 | --- | --- |
-| Receipt | Week labelled through the current Lagos weekdays; Lagos → San Francisco; hours lost around **158**; hours saved around **174** from three overnight answers. |
-| Tax | Headline around **158 hours** across the demo tickets; SUN-8 is a large slice; near-miss “Alex was online 80 min after the handoff.” |
-| Routing | Alex can be asked now about tickets he has similar closed work on; a question with no evidence waits for Tolu. |
-| Overnight | 3 of 4 answered, with citations; 1 queued for Lagos morning. |
-| Score | Provisionally around **90 Strong** (readiness + tax, validation pending). After **Accept the baton**, around **93** and “Validated by …” |
+| Handoff cost | **63.7 h** waited on a sleeping city since 18:00 WAT across 7 tickets = 60.4 h overnight (Ghost Hours) + 3.3 h since 09:00 WAT; ≈ $3,185 at $50/h. |
+| 10-second card | Unblock SUN-8 (blocked 19h, since 17:40 WAT) · Ask Alex Chen (off shift, back 09:00 PT) · Finish SUN-1 · Leave closed SUN-5. |
+| Ghost Hours | 8 events, 7 handoffs, 60.4 h waited overnight; ends at 09:00 WAT with the next move. |
+| This week | **23.8 h** lost across 6 tickets (rows add up), 17 h saved by overnight answers. |
+| Routing | SUN-8 and SUN-7: ask Alex when he wakes at 09:00 PT; the legal question: ask Tolu, awake now. |
+| Overnight | 3 of 4 answered with citations; 1 queued for San Francisco's morning. |
+| Score | **79 Steady**, provisional until Lagos accepts the baton; weekly 79, +2 vs last week. |
 
 Time-zone tax is **not** “all hours the other city was asleep,” and it is not a person’s own overnight. If a ticket was waiting on San Francisco, hours when San Francisco was awake do not count.

@@ -7,6 +7,12 @@ export function formatSpan(ms) {
   return `${hours} h ${rest} min`;
 }
 
+function zoneShort(tz) {
+  if (tz === 'America/Los_Angeles') return 'PT';
+  if (tz === 'Africa/Lagos') return 'WAT';
+  return String(tz || '').split('/').pop().replace(/_/g, ' ');
+}
+
 function firstName(displayName) {
   const text = String(displayName || '').trim();
   return text.split(/\s+/)[0] || text;
@@ -33,14 +39,23 @@ export function liveOverlap(overlap, now = new Date()) {
       copy: `${formatSpan(ms)} left to move ${key} while ${name} is still awake`,
     };
   }
+  if (overlap.state === 'missed' && overlap.copy && /^Missed /.test(overlap.copy)) {
+    const next = overlap.nextStart ? new Date(overlap.nextStart) : null;
+    if (next && instant < next) return { ...overlap, copy: `${overlap.copy} (in ${formatSpan(next.getTime() - instant.getTime())})` };
+    return overlap;
+  }
   if (end && !Number.isNaN(end.getTime()) && instant >= end) {
     const ms = instant.getTime() - end.getTime();
+    const tz = overlap.timezone;
+    const at = tz
+      ? `${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz }).format(end)} ${zoneShort(tz)}`
+      : new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(end);
     return {
       ...overlap,
       state: 'missed',
       firstName: name,
       minutesAgo: Math.round(ms / 60000),
-      copy: `missed ${name} by ${formatSpan(ms)}`,
+      copy: `Missed ${name}: off shift since ${at}`,
     };
   }
   return overlap;

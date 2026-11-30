@@ -25,6 +25,11 @@ export default function ProjectPage() {
     try {
       const result = await invoke('getBrief');
       applyBrief(result);
+      if (result && result.stale) {
+        setLoading(false);
+        const fresh = await invoke('refreshBrief');
+        if (fresh && !fresh.error) applyBrief(fresh);
+      }
     } catch (err) {
       setError(asError({ error: err && err.message }, 'Could not load the Orbit brief.'));
     } finally {
@@ -128,6 +133,53 @@ export default function ProjectPage() {
     }
   }
 
+  async function postHandoff(text, issueKeys) {
+    setBusy('post');
+    try {
+      const result = await invoke('postHandoff', { text, issueKeys });
+      const err = asError(result, 'Could not post the handoff note.');
+      if (err) {
+        setError(err);
+        return;
+      }
+      setError(null);
+      // Show the post in the note and the log immediately; no refresh needed.
+      setBrief((prev) => {
+        const entry = {
+          ...result.posted,
+          from: prev && prev.outgoingShift && prev.outgoingShift.name,
+          to: prev && prev.incomingShift && prev.incomingShift.name,
+          waitedHours: prev && prev.handoffCost ? prev.handoffCost.hours : null,
+        };
+        return {
+          ...prev,
+          handoff: { ...(prev && prev.handoff), text, posted: result.posted },
+          handoffLog: [entry, ...((prev && prev.handoffLog) || [])].slice(0, 20),
+        };
+      });
+    } catch (err) {
+      setError(asError({ error: err && err.message }, 'Could not post the handoff note.'));
+    } finally {
+      setBusy('');
+    }
+  }
+
+  async function saveRate(rate) {
+    try {
+      const result = await invoke('saveCostRate', { rate });
+      const err = asError(result, 'Could not save the hourly rate.');
+      if (err) {
+        setError(err);
+        return;
+      }
+      setBrief((prev) =>
+        prev && prev.handoffCost ? { ...prev, handoffCost: { ...prev.handoffCost, rate: result.rate } } : prev,
+      );
+    } catch (err) {
+      setError(asError({ error: err && err.message }, 'Could not save the hourly rate.'));
+    }
+  }
+
   if (loading && !brief) {
     return <div className="loading">Compiling tonight’s Orbit…</div>;
   }
@@ -143,6 +195,8 @@ export default function ProjectPage() {
       onClose={closeShift}
       onDismissError={() => setError(null)}
       onAsk={ask}
+      onPost={postHandoff}
+      onSaveRate={saveRate}
     />
   );
 }

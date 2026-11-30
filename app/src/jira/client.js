@@ -21,6 +21,34 @@ const ISSUE_FIELDS = [
   'components',
 ];
 
+/**
+ * Status and assignee changes from an expanded changelog, in the event shape
+ * the tax engine reads. Author time zones let Orbit tell which city acted.
+ */
+function changelogEventsFrom(changelog) {
+  const histories = (changelog && changelog.histories) || [];
+  const events = [];
+  for (const history of histories) {
+    if (!history || !history.created) continue;
+    const author = history.author || {};
+    for (const item of history.items || []) {
+      if (!item || (item.field !== 'status' && item.field !== 'assignee')) continue;
+      events.push({
+        at: history.created,
+        type: item.field === 'status' ? 'status' : 'assign',
+        actor: author.displayName || null,
+        actorAccountId: author.accountId || null,
+        actorTz: author.timeZone || null,
+        from: item.fromString || null,
+        to: item.field === 'status' ? item.toString || null : null,
+        assignee: item.field === 'assignee' ? item.toString || null : null,
+        label: item.field === 'status' ? `${item.fromString || '—'} → ${item.toString || '—'}` : `Assigned to ${item.toString || 'nobody'}`,
+      });
+    }
+  }
+  return events.sort((a, b) => new Date(a.at) - new Date(b.at));
+}
+
 function normalizeIssue(raw) {
   const fields = raw.fields || {};
   const comments = (fields.comment && fields.comment.comments) || raw.comments || [];
@@ -36,6 +64,7 @@ function normalizeIssue(raw) {
       ? {
           accountId: fields.assignee.accountId,
           displayName: fields.assignee.displayName,
+          timeZone: fields.assignee.timeZone || null,
         }
       : null,
     updated: fields.updated || raw.updated,
@@ -51,11 +80,16 @@ function normalizeIssue(raw) {
         ? { accountId: component.lead.accountId, displayName: component.lead.displayName }
         : null,
     })),
+    changelogEvents: changelogEventsFrom(raw.changelog),
     comments: comments.map((comment) => ({
       id: comment.id || null,
       body: comment.body,
       author: comment.author
-        ? { accountId: comment.author.accountId, displayName: comment.author.displayName }
+        ? {
+            accountId: comment.author.accountId,
+            displayName: comment.author.displayName,
+            timeZone: comment.author.timeZone || null,
+          }
         : null,
       created: comment.created,
       updated: comment.updated,
@@ -81,19 +115,24 @@ async function parseJson(response, what) {
 
 async function searchProjectIssues(requestJira, route, projectKey) {
   const jql = projectSearchJql(projectKey);
-  const response = await requestJira(route`/rest/api/3/search/jql`, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      jql,
-      maxResults: 50,
-      fields: ISSUE_FIELDS,
-      properties: ['orbit-tax-history'],
-    }),
-  });
+  const search = (withChangelog) =>
+    requestJira(route`/rest/api/3/search/jql`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        jql,
+        maxResults: 50,
+        fields: ISSUE_FIELDS,
+        properties: ['orbit-tax-history'],
+        ...(withChangelog ? { expand: 'changelog' } : {}),
+      }),
+    });
+  let response = await search(true);
+  // The changelog only sharpens Ghost Hours and live cost; never let it break the brief.
+  if (!response.ok && response.status === 400) response = await search(false);
   const body = await parseJson(response, 'Jira search');
   const issues = (body.issues || []).map(normalizeIssue);
   const taxHistories = {};
@@ -110,6 +149,7 @@ async function searchProjectIssues(requestJira, route, projectKey) {
 module.exports = {
   ISSUE_FIELDS,
   normalizeIssue,
+  changelogEventsFrom,
   commentsByIssueFrom,
   searchProjectIssues,
 };
